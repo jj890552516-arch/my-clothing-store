@@ -402,6 +402,29 @@
 
   <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
+    // ==================== VIBE RATING CONFIGURATION ====================
+    const VIBE_OPTIONS = [
+      { key: 'mast', label: '🔥 Mast', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/40', barClass: 'bg-amber-400' },
+      { key: 'liked', label: '❤️ Most Liked', badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/40', barClass: 'bg-rose-400' },
+      { key: 'okay', label: '👌 Okay Okay', badgeClass: 'bg-zinc-500/20 text-zinc-200 border-zinc-500/40', barClass: 'bg-zinc-400' },
+      { key: 'skip', label: '⏭️ Skip It', badgeClass: 'bg-zinc-800/90 text-zinc-400 border-zinc-700', barClass: 'bg-zinc-600' }
+    ];
+
+    function getProductVibeStats(product) {
+      const counts = product.vibeCounts || { mast: 10, liked: 5, okay: 2, skip: 1 };
+      const totalVotes = Object.values(counts).reduce((sum, n) => sum + n, 0);
+      let topOption = VIBE_OPTIONS[0];
+      let maxVotes = -1;
+      VIBE_OPTIONS.forEach(opt => {
+        const val = counts[opt.key] || 0;
+        if (val > maxVotes) {
+          maxVotes = val;
+          topOption = opt;
+        }
+      });
+      return { counts, totalVotes, topOption };
+    }
+
     // ==================== PRODUCT CATALOG DATA ====================
     const PRODUCTS = [
       {
@@ -414,8 +437,7 @@
         originalPrice: 8999,
         badge: 'BESTSELLER',
         isNew: true,
-        rating: 4.9,
-        reviewCount: 142,
+        vibeCounts: { mast: 98, liked: 34, okay: 8, skip: 2 },
         colors: [
           { name: 'Obsidian Black', hex: '#0D0D10' },
           { name: 'Washed Charcoal', hex: '#2D2E34' },
@@ -430,8 +452,8 @@
         description: 'Engineered from custom-milled 520 GSM diagonal loopback French terry. Features a structured double-lined hood without drawstrings, dropped shoulders, and tonal matte puff-print branding across the back yoke.',
         specs: ['100% Heavyweight Combed Cotton (520 GSM)', 'Enzyme-washed for vintage matte hand-feel', 'Double-lined architectural hood', 'Made in India'],
         reviews: [
-          { author: 'Aarav M.', city: 'Mumbai', rating: 5, date: '2 days ago', comment: 'The weight on this hoodie is unreal. Easily rivals luxury European streetwear labels.' },
-          { author: 'Rohan K.', city: 'Bengaluru', rating: 5, date: '1 week ago', comment: 'Boxy fit sits right at the waist. Ordered L for a 6ft frame and the drape is immaculate.' }
+          { author: 'Aarav M.', city: 'Mumbai', vibe: '🔥 Mast', date: '2 days ago', comment: 'The weight on this hoodie is unreal. Easily rivals luxury European streetwear labels.' },
+          { author: 'Rohan K.', city: 'Bengaluru', vibe: '❤️ Most Liked', date: '1 week ago', comment: 'Boxy fit sits right at the waist. Ordered L for a 6ft frame and the drape is immaculate.' }
         ]
       },
       {
@@ -444,8 +466,7 @@
         originalPrice: null,
         badge: 'NEW DROP',
         isNew: true,
-        rating: 4.8,
-        reviewCount: 98,
+        vibeCounts: { mast: 29, liked: 58, okay: 9, skip: 2 },
         colors: [
           { name: 'Obsidian Black', hex: '#0D0D10' },
           { name: 'Bone White', hex: '#EAE8E3' },
@@ -460,7 +481,7 @@
         description: 'Cut in our signature boxy block from 300 GSM compact single-jersey cotton. Finished with a high-ribbed 1.2-inch collar and subtle metallic VELTRIX bar emblem at the nape.',
         specs: ['300 GSM Compact Organic Cotton', 'High-density ribbed crewneck collar', 'Pre-shrunk & silicone softened', 'Relaxed drop-shoulder cut'],
         reviews: [
-          { author: 'Kabir S.', city: 'New Delhi', rating: 5, date: '4 days ago', comment: 'Collar holds its shape after multiple washes. Thickest tee in my rotation.' }
+          { author: 'Kabir S.', city: 'New Delhi', vibe: '❤️ Most Liked', date: '4 days ago', comment: 'Collar holds its shape after multiple washes. Thickest tee in my rotation.' }
         ]
       },
       {
@@ -473,8 +494,7 @@
         originalPrice: 16499,
         badge: 'LIMITED',
         isNew: true,
-        rating: 4.9,
-        reviewCount: 64,
+        vibeCounts: { mast: 49, liked: 11, okay: 3, skip: 1 },
         colors: [
           { name: 'Obsidian Black', hex: '#0D0D10' },
           { name: 'Olive Ash', hex: '#3A3F38' }
@@ -488,7 +508,7 @@
         description: 'Constructed from water-repellent Japanese technical nylon twill with quilted satin lining and custom brushed gunmetal YKK Excella two-way zippers.',
         specs: ['Water-repellent ballistic nylon shell', 'Two-way gunmetal YKK zippers', 'Utility sleeve pocket with woven VELTRIX tag', 'Cropped boxy flight silhouette'],
         reviews: [
-          { author: 'Vikramaditya R.', city: 'Hyderabad', rating: 5, date: '1 week ago', comment: 'Hardware and stitching feel ultra-luxe. Worth every rupee.' }
+          { author: 'Vikramaditya R.', city: 'Hyderabad', vibe: '🔥 Mast', date: '1 week ago', comment: 'Hardware and stitching feel ultra-luxe. Worth every rupee.' }
         ]
       },
       {
@@ -501,8 +521,7 @@
         originalPrice: null,
         badge: 'BESTSELLER',
         isNew: false,
-        rating: 4.7,
-        reviewCount: 81,
+        vibeCounts: { mast: 19, liked: 46, okay: 14, skip: 2 },
         colors: [
           { name: 'Washed Charcoal', hex: '#2D2E34' },
           { name: 'Obsidian Black', hex: '#0D0D10' }
@@ -516,7 +535,7 @@
         description: '14.5 oz vintage-washed denim engineered with articulated knee pleats, oversized gusseted cargo pockets, and adjustable ankle drawcords for customizable stacking over sneakers.',
         specs: ['14.5 oz 100% Cotton Rigid Denim', 'Stone & enzyme charcoal wash', '6-pocket architectural cargo construction', 'Custom engraved VELTRIX shank button'],
         reviews: [
-          { author: 'Devansh P.', city: 'Pune', rating: 5, date: '2 weeks ago', comment: 'Stacks cleanly over chunky sneakers without dragging.' }
+          { author: 'Devansh P.', city: 'Pune', vibe: '❤️ Most Liked', date: '2 weeks ago', comment: 'Stacks cleanly over chunky sneakers without dragging.' }
         ]
       },
       {
@@ -529,8 +548,7 @@
         originalPrice: null,
         badge: 'NEW DROP',
         isNew: true,
-        rating: 4.9,
-        reviewCount: 73,
+        vibeCounts: { mast: 48, liked: 20, okay: 4, skip: 1 },
         colors: [
           { name: 'Bone White', hex: '#EAE8E3' },
           { name: 'Obsidian Black', hex: '#0D0D10' }
@@ -543,7 +561,7 @@
         description: 'Tailored with an architectural cropped waist, voluminous balloon sleeves, and 480 GSM brushed fleece interior for effortless luxury street layering.',
         specs: ['480 GSM Brushed Organic Terry', 'Cropped raw-edge hem with internal elastic', 'Tonal silicone chest crest', 'Designed for Women'],
         reviews: [
-          { author: 'Ananya S.', city: 'Mumbai', rating: 5, date: '5 days ago', comment: 'So flattering with high-waisted cargos. The bone white shade is super clean.' }
+          { author: 'Ananya S.', city: 'Mumbai', vibe: '🔥 Mast', date: '5 days ago', comment: 'So flattering with high-waisted cargos. The bone white shade is super clean.' }
         ]
       },
       {
@@ -556,8 +574,7 @@
         originalPrice: 4499,
         badge: 'TRENDING',
         isNew: true,
-        rating: 4.8,
-        reviewCount: 54,
+        vibeCounts: { mast: 11, liked: 14, okay: 25, skip: 4 },
         colors: [
           { name: 'Washed Charcoal', hex: '#2D2E34' },
           { name: 'Obsidian Black', hex: '#0D0D10' }
@@ -570,7 +587,7 @@
         description: 'Acid-washed charcoal jersey featuring minimalist chrome-ink architectural typography on the back and a fluid oversized drape.',
         specs: ['280 GSM Acid-Washed Cotton', 'High-density metallic screenprint', 'Unisex / Women relaxed fit'],
         reviews: [
-          { author: 'Meera N.', city: 'Bengaluru', rating: 5, date: '1 week ago', comment: 'Love the vintage fade and the silver back print.' }
+          { author: 'Meera N.', city: 'Bengaluru', vibe: '👌 Okay Okay', date: '1 week ago', comment: 'Nice vintage fade and good daily tee, though slightly lighter GSM than the Eclipse tee.' }
         ]
       },
       {
@@ -583,8 +600,7 @@
         originalPrice: null,
         badge: 'ARCHIVE',
         isNew: false,
-        rating: 5.0,
-        reviewCount: 39,
+        vibeCounts: { mast: 27, liked: 10, okay: 2, skip: 0 },
         colors: [
           { name: 'Obsidian Black', hex: '#0D0D10' },
           { name: 'Bone White', hex: '#EAE8E3' }
@@ -597,7 +613,7 @@
         description: 'Heavy melton wool body paired with vegan full-grain matte sleeves, chenille V-crest patch, and custom matte-black snap closures.',
         specs: ['650 GSM Wool-Blend Melton Body', 'Matte grained sleeves', 'Quilted diamond viscose lining'],
         reviews: [
-          { author: 'Tara K.', city: 'New Delhi', rating: 5, date: '3 weeks ago', comment: 'A true statement outerwear piece. The monochrome palette goes with everything.' }
+          { author: 'Tara K.', city: 'New Delhi', vibe: '🔥 Mast', date: '3 weeks ago', comment: 'A true statement outerwear piece. The monochrome palette goes with everything.' }
         ]
       },
       {
@@ -610,8 +626,7 @@
         originalPrice: null,
         badge: 'ESSENTIAL',
         isNew: true,
-        rating: 4.8,
-        reviewCount: 112,
+        vibeCounts: { mast: 31, liked: 67, okay: 11, skip: 3 },
         colors: [
           { name: 'Obsidian Black', hex: '#0D0D10' }
         ],
@@ -623,7 +638,7 @@
         description: 'Weatherproof Cordura® ballistic sling bag equipped with a magnetic Fidlock® quick-release buckle, waterproof zippers, and internal tech organizers.',
         specs: ['1000D Water-Resistant Cordura®', 'Fidlock® German magnetic buckle', 'Adjustable seatbelt-weave strap'],
         reviews: [
-          { author: 'Siddharth J.', city: 'Mumbai', rating: 5, date: '6 days ago', comment: 'The magnetic buckle is super satisfying and holds my phone, wallet, and AirPods easily.' }
+          { author: 'Siddharth J.', city: 'Mumbai', vibe: '❤️ Most Liked', date: '6 days ago', comment: 'The magnetic buckle is super satisfying and holds my phone, wallet, and AirPods easily.' }
         ]
       },
       {
@@ -636,8 +651,7 @@
         originalPrice: 2999,
         badge: null,
         isNew: false,
-        rating: 4.7,
-        reviewCount: 89,
+        vibeCounts: { mast: 9, liked: 15, okay: 22, skip: 43 },
         colors: [
           { name: 'Obsidian Black', hex: '#0D0D10' },
           { name: 'Slate Grey', hex: '#52525B' }
@@ -650,7 +664,7 @@
         description: 'Structured 6-panel crown crafted from brushed cotton twill with 3D high-build rubberized VELTRIX insignia and custom engraved metal clasp.',
         specs: ['100% Brushed Cotton Twill', '3D matte silicone logo', 'Custom engraved brushed steel strap clasp'],
         reviews: [
-          { author: 'Nikhil V.', city: 'Chennai', rating: 5, date: '2 weeks ago', comment: 'Cleanest minimal cap I own. Great crown depth.' }
+          { author: 'Nikhil V.', city: 'Chennai', vibe: '⏭️ Skip It', date: '2 weeks ago', comment: 'Clean minimal cap, though the crown sits a bit deep if you prefer shallow dad caps.' }
         ]
       },
       {
@@ -663,8 +677,7 @@
         originalPrice: null,
         badge: 'NEW DROP',
         isNew: true,
-        rating: 4.9,
-        reviewCount: 47,
+        vibeCounts: { mast: 33, liked: 11, okay: 3, skip: 0 },
         colors: [
           { name: 'Obsidian Black', hex: '#0D0D10' },
           { name: 'Bone White', hex: '#EAE8E3' }
@@ -677,7 +690,7 @@
         description: 'High-waisted full-length puddle-hem wide-leg denim tailored in 13.5 oz sulfur-dyed black denim with subtle tonal stitch detailing.',
         specs: ['13.5 oz Sulfur-Dyed Denim', 'High-rise architectural waistband', 'Full-length wide silhouette'],
         reviews: [
-          { author: 'Diya R.', city: 'Mumbai', rating: 5, date: '4 days ago', comment: 'The drape on the leg is editorial perfection.' }
+          { author: 'Diya R.', city: 'Mumbai', vibe: '🔥 Mast', date: '4 days ago', comment: 'The drape on the leg is editorial perfection.' }
         ]
       }
     ];
@@ -698,6 +711,7 @@
       },
       cart: JSON.parse(localStorage.getItem('veltrix_cart') || '[]'),
       wishlist: JSON.parse(localStorage.getItem('veltrix_wishlist') || '["vtx-001", "vtx-003"]'),
+      userVotes: JSON.parse(localStorage.getItem('veltrix_user_votes') || '{}'),
       user: JSON.parse(localStorage.getItem('veltrix_user') || 'null'),
       promoCode: '',
       promoDiscount: 0,
@@ -705,28 +719,41 @@
       authMode: 'login' // 'login' | 'register'
     };
 
+    // Hydrate saved user vibe votes on load
+    (function hydrateSavedVotes() {
+      const savedCounts = JSON.parse(localStorage.getItem('veltrix_vibe_counts') || '{}');
+      PRODUCTS.forEach(p => {
+        if (savedCounts[p.id]) {
+          p.vibeCounts = savedCounts[p.id];
+        }
+      });
+    })();
+
     // ==================== CURRENCY & HELPERS ====================
     function formatINR(amount) {
       return '₹' + Number(amount).toLocaleString('en-IN');
     }
 
-    function saveState() {
-      localStorage.setItem('veltrix_cart', JSON.stringify(state.cart));
-      localStorage.setItem('veltrix_wishlist', JSON.stringify(state.wishlist));
-      if (state.user) {
-        localStorage.setItem('veltrix_user', JSON.stringify(state.user));
-      } else {
-        localStorage.removeItem('veltrix_user');
-      }
-      updateHeaderBadges();
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-3 rounded-xl bg-charcoal border border-borderline text-xs font-medium text-crisp shadow-2xl flex items-center gap-2.5 animate-slide-up pointer-events-auto';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-crisp shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
     }
 
     function updateHeaderBadges() {
-      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const cartCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
       const cartBadge = document.getElementById('cart-badge');
       const drawerCount = document.getElementById('drawer-cart-count');
-      if (cartBadge) cartBadge.textContent = totalItems;
-      if (drawerCount) drawerCount.textContent = totalItems;
+      if (cartBadge) cartBadge.textContent = cartCount;
+      if (drawerCount) drawerCount.textContent = cartCount;
 
       const wishBadge = document.getElementById('wishlist-badge');
       if (wishBadge) {
@@ -738,94 +765,51 @@
         }
       }
 
-      const userLabel = document.getElementById('user-header-name');
-      if (userLabel) {
-        userLabel.textContent = state.user ? state.user.name.split(' ')[0] : '';
+      const userHeaderName = document.getElementById('user-header-name');
+      if (userHeaderName) {
+        userHeaderName.textContent = state.user ? state.user.name : '';
       }
     }
 
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto bg-surface border border-borderline text-crisp px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-medium animate-slide-up';
-      toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full bg-crisp"></span>
-        <span>${message}</span>
-      `;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        toast.style.transition = 'all 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
     }
 
-    // ==================== NAVIGATION ====================
     function navigate(view, params = {}) {
       state.view = view;
-
-      if (view === 'shop' && params.category) {
+      if (params.category !== undefined) {
         state.filters.category = params.category;
       }
-
-      if (view === 'product' && params.productId) {
+      if (params.productId !== undefined) {
         state.selectedProductId = params.productId;
         const prod = PRODUCTS.find(p => p.id === params.productId);
         state.selectedSize = prod && prod.sizes.includes('M') ? 'M' : (prod ? prod.sizes[0] : 'M');
         state.selectedColorIndex = 0;
         state.selectedImageIndex = 0;
       }
-
-      // Update active nav styling
-      document.querySelectorAll('.nav-link').forEach(btn => {
-        btn.classList.remove('text-crisp', 'border-crisp');
-        btn.classList.add('text-silver', 'border-transparent');
-      });
-
-      const activeKey = view === 'shop'
-        ? (state.filters.category === 'Oversized T-Shirts' ? 'tees' : state.filters.category === 'Hoodies' ? 'hoodies' : 'shop')
-        : view;
-      const activeBtn = document.querySelector(`[data-nav="${activeKey}"]`);
-      if (activeBtn) {
-        activeBtn.classList.remove('text-silver', 'border-transparent');
-        activeBtn.classList.add('text-crisp', 'border-crisp');
-      }
-
-      render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
     }
 
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
+    function addToCart(productId, size = null, color = null, openDrawer = true) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const chosenSize = size || (prod.sizes.includes('M') ? 'M' : prod.sizes[0]);
+      const chosenColor = color || prod.colors[0].name;
 
-    // ==================== CART & WISHLIST ACTIONS ====================
-    function addToCart(productId, size = null, colorName = null, openDrawer = true) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-
-      const chosenSize = size || (product.sizes.includes('M') ? 'M' : product.sizes[0]);
-      const chosenColor = colorName || product.colors[0].name;
-
-      const existing = state.cart.find(item => item.productId === productId && item.size === chosenSize && item.color === chosenColor);
+      const existing = state.cart.find(
+        item => item.productId === productId && item.size === chosenSize && item.color === chosenColor
+      );
       if (existing) {
         existing.qty += 1;
       } else {
-        state.cart.push({
-          productId,
-          size: chosenSize,
-          color: chosenColor,
-          qty: 1
-        });
+        state.cart.push({ productId, size: chosenSize, color: chosenColor, qty: 1 });
       }
-
       saveState();
-      renderCartDrawer();
-      if (state.view === 'cart') render();
-      showToast(`Added ${product.name} (${chosenSize}) to bag`);
+      showToast(`Added ${prod.name} (${chosenSize}) to bag`);
       if (openDrawer) openCartDrawer();
+      if (state.view === 'cart') render();
     }
 
     function updateCartQty(index, delta) {
@@ -836,30 +820,65 @@
       }
       saveState();
       renderCartDrawer();
-      if (state.view === 'cart' || state.view === 'checkout') render();
+      if (state.view === 'cart') render();
     }
 
     function removeFromCart(index) {
       state.cart.splice(index, 1);
       saveState();
       renderCartDrawer();
-      if (state.view === 'cart' || state.view === 'checkout') render();
-      showToast('Item removed from bag');
+      if (state.view === 'cart') render();
     }
 
     function toggleWishlist(productId, event) {
       if (event) event.stopPropagation();
       const idx = state.wishlist.indexOf(productId);
-      const prod = PRODUCTS.find(p => p.id === productId);
       if (idx > -1) {
         state.wishlist.splice(idx, 1);
-        showToast(`Removed ${prod ? prod.name : 'item'} from saved`);
+        showToast('Removed from saved pieces');
       } else {
         state.wishlist.push(productId);
-        showToast(`Saved ${prod ? prod.name : 'item'} to wishlist`);
+        showToast('Saved to your wishlist');
       }
       saveState();
       renderWishlistDrawer();
+      render();
+    }
+
+    function saveState() {
+      localStorage.setItem('veltrix_cart', JSON.stringify(state.cart));
+      localStorage.setItem('veltrix_wishlist', JSON.stringify(state.wishlist));
+      localStorage.setItem('veltrix_user_votes', JSON.stringify(state.userVotes));
+      const countsMap = {};
+      PRODUCTS.forEach(p => { countsMap[p.id] = p.vibeCounts; });
+      localStorage.setItem('veltrix_vibe_counts', JSON.stringify(countsMap));
+      if (state.user) {
+        localStorage.setItem('veltrix_user', JSON.stringify(state.user));
+      } else {
+        localStorage.removeItem('veltrix_user');
+      }
+      updateHeaderBadges();
+    }
+
+    function castVibeVote(productId, vibeKey) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const prevVote = state.userVotes[productId];
+      if (prevVote === vibeKey) {
+        showToast('You already rated this piece with this vibe!');
+        return;
+      }
+
+      if (prevVote && product.vibeCounts[prevVote] > 0) {
+        product.vibeCounts[prevVote] -= 1;
+      }
+      product.vibeCounts[vibeKey] = (product.vibeCounts[vibeKey] || 0) + 1;
+      state.userVotes[productId] = vibeKey;
+
+      const opt = VIBE_OPTIONS.find(v => v.key === vibeKey);
+      saveState();
+      showToast(`Rated "${opt ? opt.label : vibeKey}" on ${product.name}`);
       render();
     }
 
@@ -1161,6 +1180,7 @@
     // ==================== REUSABLE PRODUCT CARD COMPONENT ====================
     function renderProductCard(product) {
       const isSaved = state.wishlist.includes(product.id);
+      const { topOption, totalVotes } = getProductVibeStats(product);
       return `
         <article class="group bg-charcoal border border-borderline rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:border-zinc-600">
           <!-- Product Image Wrapper -->
@@ -1172,6 +1192,14 @@
             <!-- Top Badges -->
             <div class="absolute top-3 left-3 flex flex-col gap-1.5">
               ${product.badge ? `<span class="px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-md border border-borderline text-[10px] font-mono uppercase tracking-[0.16em] text-crisp">${product.badge}</span>` : ''}
+            </div>
+
+            <!-- Community Vibe Pill Overlay on Card Template -->
+            <div class="absolute bottom-3 left-3 group-hover:opacity-0 transition-opacity duration-200">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-obsidian/90 backdrop-blur-md border ${topOption.badgeClass} text-[11px] font-semibold shadow-lg">
+                <span>${topOption.label}</span>
+                <span class="text-[10px] font-mono opacity-80">• ${totalVotes}</span>
+              </span>
             </div>
 
             <!-- Wishlist Heart -->
@@ -1192,10 +1220,10 @@
           <!-- Product Info -->
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
             <div>
-              <div class="flex items-center justify-between text-[11px] font-mono text-silver mb-1">
-                <span>${product.category}</span>
-                <span class="flex items-center gap-1 text-crisp">
-                  <i data-lucide="star" class="w-3 h-3 fill-crisp"></i> ${product.rating} <span class="text-silver">(${product.reviewCount})</span>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-silver mb-1.5">
+                <span class="truncate">${product.category}</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border ${topOption.badgeClass} text-[10px] font-sans font-semibold shrink-0">
+                  ${topOption.label} <span class="font-mono opacity-75">(${totalVotes})</span>
                 </span>
               </div>
               <h3 onclick="navigate('product', { productId: '${product.id}' })" class="font-display font-bold text-sm sm:text-base text-crisp hover:text-silver cursor-pointer transition leading-snug">
@@ -1432,7 +1460,7 @@
       } else if (state.filters.sort === 'price-desc') {
         filtered.sort((a, b) => b.price - a.price);
       } else if (state.filters.sort === 'popular') {
-        filtered.sort((a, b) => b.reviewCount - a.reviewCount);
+        filtered.sort((a, b) => getProductVibeStats(b).totalVotes - getProductVibeStats(a).totalVotes);
       } else if (state.filters.sort === 'newest') {
         filtered.sort((a, b) => (b.isNew === a.isNew ? 0 : b.isNew ? 1 : -1));
       }
@@ -1554,15 +1582,19 @@
       const fd = new FormData(e.target);
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
+      const vibeKey = fd.get('vibeKey') || 'mast';
+      const chosenVibe = VIBE_OPTIONS.find(v => v.key === vibeKey) || VIBE_OPTIONS[0];
       product.reviews.unshift({
         author: fd.get('author'),
         city: fd.get('city') || 'India',
-        rating: Number(fd.get('rating')),
+        vibe: chosenVibe.label,
         date: 'Just now',
         comment: fd.get('comment')
       });
-      product.reviewCount += 1;
-      showToast('Thank you! Your review has been published.');
+      product.vibeCounts[vibeKey] = (product.vibeCounts[vibeKey] || 0) + 1;
+      state.userVotes[productId] = vibeKey;
+      saveState();
+      showToast(`Thank you! Rated "${chosenVibe.label}" & published review.`);
       render();
     }
 
@@ -1572,6 +1604,8 @@
       const activeImg = product.images[state.selectedImageIndex] || product.images[0];
       const isSaved = state.wishlist.includes(product.id);
       const related = PRODUCTS.filter(p => p.id !== product.id && (p.category === product.category || p.gender === product.gender)).slice(0, 4);
+      const { counts, totalVotes, topOption } = getProductVibeStats(product);
+      const userCurrentVote = state.userVotes[product.id];
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 animate-fade-in">
@@ -1601,16 +1635,22 @@
               <div class="flex-1 aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-borderline relative">
                 <img src="${activeImg}" alt="${product.name}" class="w-full h-full object-cover" />
                 ${product.badge ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-md bg-obsidian/85 border border-borderline text-[11px] font-mono uppercase tracking-[0.18em]">${product.badge}</span>` : ''}
+                <div class="absolute bottom-4 left-4">
+                  <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian/90 backdrop-blur-md border ${topOption.badgeClass} text-xs font-bold shadow-xl">
+                    <span>${topOption.label}</span>
+                    <span class="font-mono text-[11px] opacity-80">• ${totalVotes} votes</span>
+                  </span>
+                </div>
               </div>
             </div>
 
             <!-- Right: Product Info & Purchase Controls -->
             <div class="lg:col-span-5 space-y-6">
               <div>
-                <div class="flex items-center justify-between text-xs font-mono text-silver mb-2">
+                <div class="flex items-center justify-between gap-2 text-xs font-mono text-silver mb-2">
                   <span>SKU: ${product.sku}</span>
-                  <span class="flex items-center gap-1 text-crisp">
-                    <i data-lucide="star" class="w-3.5 h-3.5 fill-crisp"></i> ${product.rating} (${product.reviewCount} Reviews)
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ${topOption.badgeClass} text-[11px] font-sans font-semibold">
+                    ${topOption.label} <span class="font-mono opacity-80">(${totalVotes} Votes)</span>
                   </span>
                 </div>
                 <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">${product.name}</h1>
@@ -1624,6 +1664,33 @@
               <p class="text-sm text-silver leading-relaxed border-t border-borderline pt-5">
                 ${product.description}
               </p>
+
+              <!-- Interactive 4-Tier Community Vibe Voting Box -->
+              <div class="p-4 rounded-2xl bg-charcoal border border-borderline space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-silver">Rate This Outfit</span>
+                  <span class="text-[11px] font-mono text-crisp">${totalVotes} Total Votes</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${VIBE_OPTIONS.map(opt => {
+                    const count = counts[opt.key] || 0;
+                    const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                    const isVoted = userCurrentVote === opt.key;
+                    return `
+                      <button onclick="castVibeVote('${product.id}', '${opt.key}')"
+                              class="p-2.5 rounded-xl border text-left transition relative overflow-hidden ${isVoted ? 'border-crisp bg-surface' : 'border-borderline bg-obsidian hover:border-zinc-500'}">
+                        <div class="flex items-center justify-between text-xs font-semibold text-crisp relative z-10">
+                          <span>${opt.label}</span>
+                          <span class="font-mono text-[11px] text-silver">${count} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-1 bg-surface rounded-full overflow-hidden mt-2 relative z-10">
+                          <div class="h-full ${opt.barClass} transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
 
               <!-- Color Selector -->
               <div class="space-y-2.5">
@@ -1689,50 +1756,74 @@
             </div>
           </div>
 
-          <!-- CUSTOMER REVIEWS SECTION -->
+          <!-- CUSTOMER REVIEWS & VIBE BREAKDOWN SECTION -->
           <div class="mt-20 pt-16 border-t border-borderline grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div class="lg:col-span-5 space-y-4">
-              <span class="text-xs font-mono uppercase tracking-[0.2em] text-silver">Verified Feedback</span>
-              <h3 class="font-display font-bold text-2xl sm:text-3xl">Client Reviews (${product.reviewCount})</h3>
-              <div class="flex items-center gap-3">
-                <span class="font-display font-extrabold text-4xl text-crisp">${product.rating}</span>
-                <div class="text-xs text-silver">
-                  <div class="flex text-crisp mb-0.5">★★★★★</div>
-                  <span>Based on verified Indian orders</span>
+              <span class="text-xs font-mono uppercase tracking-[0.2em] text-silver">Community Verdict</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl">People Rated This (${totalVotes})</h3>
+              
+              <!-- Overall Dominant Badge + 4-Tier Breakdown -->
+              <div class="p-5 rounded-2xl bg-charcoal border border-borderline space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border ${topOption.badgeClass} text-xs font-bold">
+                    Top Verdict: ${topOption.label}
+                  </span>
+                  <span class="text-xs font-mono text-silver">${totalVotes} Votes</span>
+                </div>
+                <div class="space-y-2.5">
+                  ${VIBE_OPTIONS.map(opt => {
+                    const count = counts[opt.key] || 0;
+                    const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+                    return `
+                      <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                          <span class="text-crisp font-medium">${opt.label}</span>
+                          <span class="font-mono text-silver">${count} votes (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden">
+                          <div class="h-full ${opt.barClass}" style="width: ${pct}%"></div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               </div>
 
               <!-- Write Review Form -->
               <form onsubmit="handleAddReview(event, '${product.id}')" class="p-5 rounded-2xl bg-charcoal border border-borderline space-y-3 mt-4">
-                <h4 class="text-xs font-mono uppercase tracking-[0.16em] text-crisp">Write a Review</h4>
+                <h4 class="text-xs font-mono uppercase tracking-[0.16em] text-crisp">Drop Your Vibe & Review</h4>
                 <div class="grid grid-cols-2 gap-3">
                   <input name="author" required placeholder="Your Name" class="px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none focus:border-crisp" />
                   <input name="city" placeholder="City (e.g. Mumbai)" class="px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none focus:border-crisp" />
                 </div>
-                <select name="rating" class="w-full px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none">
-                  <option value="5">★★★★★ — 5.0 Exceptional Fit & Fabric</option>
-                  <option value="4">★★★★☆ — 4.0 Great Quality</option>
+                <select name="vibeKey" class="w-full px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none">
+                  <option value="mast">🔥 Mast — Ultimate Streetwear Fit</option>
+                  <option value="liked">❤️ Most Liked — Loved the Fabric & Look</option>
+                  <option value="okay">👌 Okay Okay — Decent Daily Wear</option>
+                  <option value="skip">⏭️ Skip It — Not My Style</option>
                 </select>
                 <textarea name="comment" required rows="3" placeholder="Share your experience with the silhouette, GSM weight, and sizing..." class="w-full px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none focus:border-crisp"></textarea>
-                <button type="submit" class="w-full py-3 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.16em]">Submit Review</button>
+                <button type="submit" class="w-full py-3 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.16em]">Submit Vibe & Review</button>
               </form>
             </div>
 
             <div class="lg:col-span-7 space-y-4">
-              ${product.reviews.map(rev => `
-                <div class="p-6 rounded-2xl bg-charcoal border border-borderline space-y-2.5">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <span class="text-sm font-semibold text-crisp">${rev.author}</span>
-                      <span class="text-xs text-silver ml-2">• ${rev.city}</span>
-                      <span class="ml-2 px-2 py-0.5 rounded bg-obsidian text-[10px] font-mono text-emerald-400">VERIFIED BUYER</span>
+              ${product.reviews.map(rev => {
+                const matchedOpt = VIBE_OPTIONS.find(v => v.label === rev.vibe) || VIBE_OPTIONS[0];
+                return `
+                  <div class="p-6 rounded-2xl bg-charcoal border border-borderline space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center flex-wrap gap-2">
+                        <span class="text-sm font-semibold text-crisp">${rev.author}</span>
+                        <span class="text-xs text-silver">• ${rev.city}</span>
+                        <span class="px-2.5 py-0.5 rounded-full border ${matchedOpt.badgeClass} text-[11px] font-semibold">${rev.vibe}</span>
+                      </div>
+                      <span class="text-xs font-mono text-silver">${rev.date}</span>
                     </div>
-                    <span class="text-xs font-mono text-silver">${rev.date}</span>
+                    <p class="text-sm text-silver leading-relaxed">${rev.comment}</p>
                   </div>
-                  <div class="text-xs text-crisp">${'★'.repeat(rev.rating)}</div>
-                  <p class="text-sm text-silver leading-relaxed">${rev.comment}</p>
-                </div>
-              `).join('')}
+                `;
+              }).join('')}
             </div>
           </div>
 
