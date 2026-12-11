@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELTRIX | Luxury Futuristic Streetwear</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Syne (Display), Inter (Body), JetBrains Mono (Specs/SKU) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#121215',
+            surface: '#18181C',
+            borderline: '#27272A',
+            silver: '#A1A1AA',
+            crisp: '#FAFAFA',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'slide-up': 'slideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'marquee': 'marquee 28s linear infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom minimalist scrollbars & utility polish */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525B;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .product-card-img {
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    .group:hover .product-card-img-primary {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-crisp font-sans antialiased selection:bg-crisp selection:text-obsidian overflow-x-hidden">
+
+  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-charcoal border-b border-borderline text-[11px] sm:text-xs tracking-[0.2em] uppercase text-silver py-2 px-4 text-center font-mono">
+    <span>COMPLIMENTARY EXPRESS SHIPPING ACROSS INDIA ON ORDERS ABOVE ₹4,999 &nbsp;•&nbsp; USE CODE <strong class="text-crisp">VELTRIX10</strong> FOR 10% OFF</span>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-borderline transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Left: Mobile Menu Trigger & Brand Logo -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 -ml-2 text-silver hover:text-crisp rounded-lg transition" aria-label="Open Navigation">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-7 h-7 rounded-md bg-crisp text-obsidian flex items-center justify-center font-display font-extrabold text-sm tracking-tighter group-hover:scale-95 transition">
+            V
+          </div>
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-[0.18em] text-crisp">
+            VELTRIX
+          </span>
+        </button>
+      </div>
+
+      <!-- Center: Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.16em]">
+        <button onclick="navigate('home')" data-nav="home" class="nav-link text-crisp hover:text-white transition py-1 border-b border-crisp">Home</button>
+        <button onclick="navigate('shop', { category: 'All' })" data-nav="shop" class="nav-link text-silver hover:text-crisp transition py-1 border-b border-transparent">Shop All</button>
+        <button onclick="navigate('shop', { category: 'Oversized T-Shirts' })" data-nav="tees" class="nav-link text-silver hover:text-crisp transition py-1 border-b border-transparent">Oversized</button>
+        <button onclick="navigate('shop', { category: 'Hoodies' })" data-nav="hoodies" class="nav-link text-silver hover:text-crisp transition py-1 border-b border-transparent">Hoodies</button>
+        <button onclick="navigate('about')" data-nav="about" class="nav-link text-silver hover:text-crisp transition py-1 border-b border-transparent">About</button>
+        <button onclick="navigate('contact')" data-nav="contact" class="nav-link text-silver hover:text-crisp transition py-1 border-b border-transparent">Contact</button>
+      </nav>
+
+      <!-- Right: Utility Action Icons -->
+      <div class="flex items-center gap-1 sm:gap-2">
+        <!-- Search Trigger -->
+        <button onclick="openSearchModal()" class="p-2.5 text-silver hover:text-crisp hover:bg-surface rounded-xl transition relative" title="Search Catalog">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Wishlist Trigger -->
+        <button onclick="openWishlistDrawer()" class="p-2.5 text-silver hover:text-crisp hover:bg-surface rounded-xl transition relative" title="Wishlist">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="wishlist-badge" class="hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-crisp text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- User Account Trigger -->
+        <button onclick="openAuthModal()" class="p-2.5 text-silver hover:text-crisp hover:bg-surface rounded-xl transition relative flex items-center gap-1.5" title="Account">
+          <i data-lucide="user" class="w-5 h-5"></i>
+          <span id="user-header-name" class="hidden md:inline text-xs font-medium text-crisp max-w-[80px] truncate"></span>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button onclick="openCartDrawer()" class="p-2.5 text-crisp bg-surface/80 hover:bg-surface border border-borderline rounded-xl transition relative flex items-center gap-2" title="Shopping Bag">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="cart-badge" class="text-xs font-mono font-semibold bg-crisp text-obsidian px-1.5 py-0.5 rounded-md">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-b border-borderline px-6 py-6 space-y-4 animate-fade-in">
+      <div class="grid grid-cols-2 gap-3 text-xs uppercase tracking-[0.15em] font-medium">
+        <button onclick="navigate('home'); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg bg-surface text-crisp">Home</button>
+        <button onclick="navigate('shop', { category: 'All' }); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg bg-surface text-crisp">Shop All</button>
+        <button onclick="navigate('shop', { category: 'Men' }); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg hover:bg-surface text-silver">Men</button>
+        <button onclick="navigate('shop', { category: 'Women' }); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg hover:bg-surface text-silver">Women</button>
+        <button onclick="navigate('shop', { category: 'Oversized T-Shirts' }); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg hover:bg-surface text-silver">Oversized Tees</button>
+        <button onclick="navigate('shop', { category: 'Hoodies' }); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg hover:bg-surface text-silver">Hoodies</button>
+        <button onclick="navigate('shop', { category: 'Jackets' }); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg hover:bg-surface text-silver">Jackets</button>
+        <button onclick="navigate('shop', { category: 'Jeans' }); toggleMobileMenu()" class="text-left py-2.5 px-3 rounded-lg hover:bg-surface text-silver">Denim & Jeans</button>
+      </div>
+      <div class="pt-3 border-t border-borderline flex flex-wrap gap-4 text-xs text-silver">
+        <button onclick="navigate('about'); toggleMobileMenu()" class="hover:text-crisp">About Us</button>
+        <button onclick="navigate('contact'); toggleMobileMenu()" class="hover:text-crisp">Contact</button>
+        <button onclick="navigate('faq'); toggleMobileMenu()" class="hover:text-crisp">FAQ</button>
+        <button onclick="navigate('shipping'); toggleMobileMenu()" class="hover:text-crisp">Shipping & Returns</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SPA VIEWPORT ==================== -->
+  <main id="app-root" class="min-h-[75vh]"></main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal border-t border-borderline mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-md bg-crisp text-obsidian flex items-center justify-center font-display font-extrabold text-sm">V</div>
+            <span class="font-display font-extrabold text-xl tracking-[0.2em] text-crisp">VELTRIX</span>
+          </div>
+          <p class="text-sm text-silver leading-relaxed max-w-sm">
+            Architectural silhouettes engineered in heavyweight 480–540 GSM organic cotton and technical textiles. Designed in Mumbai for the modern global vanguard.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#instagram" onclick="showToast('Following @veltrix.official on Instagram')" class="w-9 h-9 rounded-full border border-borderline flex items-center justify-center text-silver hover:text-crisp hover:border-crisp transition" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#twitter" onclick="showToast('Following @veltrix_studio on X')" class="w-9 h-9 rounded-full border border-borderline flex items-center justify-center text-silver hover:text-crisp hover:border-crisp transition" aria-label="Twitter">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#youtube" onclick="showToast('Subscribed to VELTRIX Lookbook Films')" class="w-9 h-9 rounded-full border border-borderline flex items-center justify-center text-silver hover:text-crisp hover:border-crisp transition" aria-label="YouTube">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Shop Links -->
+        <div class="lg:col-span-2 space-y-4">
+          <h4 class="text-xs font-mono uppercase tracking-[0.2em] text-crisp">Collections</h4>
+          <ul class="space-y-2.5 text-sm text-silver">
+            <li><button onclick="navigate('shop', { category: 'All' })" class="hover:text-crisp transition">New Arrivals</button></li>
+            <li><button onclick="navigate('shop', { category: 'Men' })" class="hover:text-crisp transition">Menswear</button></li>
+            <li><button onclick="navigate('shop', { category: 'Women' })" class="hover:text-crisp transition">Womenswear</button></li>
+            <li><button onclick="navigate('shop', { category: 'Oversized T-Shirts' })" class="hover:text-crisp transition">Oversized Tees</button></li>
+            <li><button onclick="navigate('shop', { category: 'Hoodies' })" class="hover:text-crisp transition">Heavyweight Hoodies</button></li>
+            <li><button onclick="navigate('shop', { category: 'Jackets' })" class="hover:text-crisp transition">Outerwear & Jackets</button></li>
+          </ul>
+        </div>
+
+        <!-- Client Care & Legal -->
+        <div class="lg:col-span-3 space-y-4">
+          <h4 class="text-xs font-mono uppercase tracking-[0.2em] text-crisp">Client Services</h4>
+          <ul class="space-y-2.5 text-sm text-silver">
+            <li><button onclick="navigate('about')" class="hover:text-crisp transition">About VELTRIX</button></li>
+            <li><button onclick="navigate('contact')" class="hover:text-crisp transition">Contact Studio</button></li>
+            <li><button onclick="navigate('faq')" class="hover:text-crisp transition">FAQ & Sizing</button></li>
+            <li><button onclick="navigate('shipping')" class="hover:text-crisp transition">Shipping & Returns</button></li>
+            <li><button onclick="navigate('privacy')" class="hover:text-crisp transition">Privacy Policy</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-3 space-y-4">
+          <h4 class="text-xs font-mono uppercase tracking-[0.2em] text-crisp">Private Access</h4>
+          <p class="text-sm text-silver leading-relaxed">
+            Receive early access to limited capsule drops, archive sales, and private showroom invites.
+          </p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2.5">
+            <input type="email" required placeholder="Enter your email address" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp placeholder-zinc-600 focus:outline-none focus:border-crisp transition" />
+            <button type="submit" class="w-full py-3 bg-crisp text-obsidian font-semibold text-xs uppercase tracking-[0.18em] rounded-xl hover:bg-zinc-200 transition">
+              Join The Vanguard
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="mt-14 pt-8 border-t border-borderline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver">
+        <p>© 2026 VELTRIX APPAREL PVT. LTD. ALL RIGHTS RESERVED.</p>
+        <div class="flex items-center gap-3 font-mono text-[11px]">
+          <span class="px-2.5 py-1 rounded bg-obsidian border border-borderline">UPI</span>
+          <span class="px-2.5 py-1 rounded bg-obsidian border border-borderline">VISA</span>
+          <span class="px-2.5 py-1 rounded bg-obsidian border border-borderline">MASTERCARD</span>
+          <span class="px-2.5 py-1 rounded bg-obsidian border border-borderline">RUPAY</span>
+          <span class="px-2.5 py-1 rounded bg-obsidian border border-borderline">COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP CONCIERGE ==================== -->
+  <a href="https://wa.me/919876543210?text=Hello%20VELTRIX%20Concierge%2C%20I%20need%20assistance%20with%20an%20order." target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-6 right-6 z-30 flex items-center gap-2.5 bg-surface/95 hover:bg-crisp text-crisp hover:text-obsidian border border-borderline px-4 py-3 rounded-full shadow-2xl transition-all duration-300 group"
+     aria-label="Chat on WhatsApp">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline text-xs font-medium tracking-wider uppercase">Concierge</span>
+  </a>
+
+  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
+  <div id="cart-drawer-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-borderline z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Header -->
+    <div class="px-6 py-5 border-b border-borderline flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-crisp"></i>
+        <h3 class="font-display font-bold text-lg tracking-wider uppercase">Your Bag</h3>
+        <span id="drawer-cart-count" class="text-xs font-mono bg-surface border border-borderline px-2 py-0.5 rounded-full text-silver">0</span>
+      </div>
+      <button onclick="closeCartDrawer()" class="p-2 text-silver hover:text-crisp rounded-lg hover:bg-surface transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-6 py-3 bg-obsidian/70 border-b border-borderline">
+      <p id="shipping-progress-text" class="text-xs text-silver mb-2">Add ₹4,999 more for complimentary express shipping.</p>
+      <div class="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+        <div id="shipping-progress-bar" class="h-full bg-crisp transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Cart Footer / Summary -->
+    <div id="cart-drawer-footer" class="p-6 bg-obsidian border-t border-borderline space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-silver">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-mono text-crisp">₹0</span>
+        </div>
+        <div class="flex justify-between text-silver">
+          <span>Shipping</span>
+          <span id="cart-shipping" class="font-mono text-crisp">₹199</span>
+        </div>
+        <div class="flex justify-between text-base font-semibold pt-2 border-t border-borderline">
+          <span>Estimated Total</span>
+          <span id="cart-total" class="font-mono text-crisp">₹0</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="closeCartDrawer(); navigate('cart')" class="py-3.5 px-4 rounded-xl border border-borderline text-xs font-semibold uppercase tracking-[0.15em] text-crisp hover:bg-surface transition">
+          View Bag
+        </button>
+        <button onclick="closeCartDrawer(); proceedToCheckout()" class="py-3.5 px-4 rounded-xl bg-crisp text-obsidian text-xs font-bold uppercase tracking-[0.15em] hover:bg-zinc-200 transition">
+          Checkout
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== SLIDE-OVER WISHLIST DRAWER ==================== -->
+  <div id="wishlist-drawer-backdrop" onclick="closeWishlistDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="wishlist-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-borderline z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b border-borderline flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="heart" class="w-5 h-5 text-crisp"></i>
+        <h3 class="font-display font-bold text-lg tracking-wider uppercase">Saved Pieces</h3>
+      </div>
+      <button onclick="closeWishlistDrawer()" class="p-2 text-silver hover:text-crisp rounded-lg hover:bg-surface transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+  </aside>
+
+  <!-- ==================== LIVE SEARCH MODAL ==================== -->
+  <div id="search-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-start justify-center pt-16 sm:pt-24 px-4">
+    <div class="bg-charcoal border border-borderline rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-slide-up">
+      <div class="p-4 sm:p-5 border-b border-borderline flex items-center gap-3">
+        <i data-lucide="search" class="w-5 h-5 text-silver"></i>
+        <input id="live-search-input" type="text" oninput="handleLiveSearch(this.value)" placeholder="Search oversized tees, hoodies, cargo denim, accessories..." class="w-full bg-transparent text-crisp placeholder-zinc-500 text-base focus:outline-none" />
+        <button onclick="closeSearchModal()" class="p-1.5 text-silver hover:text-crisp rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="live-search-results" class="max-h-[60vh] overflow-y-auto p-4 sm:p-6 space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTH (LOGIN / REGISTER) MODAL ==================== -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-charcoal border border-borderline rounded-2xl w-full max-w-md p-6 sm:p-8 relative shadow-2xl animate-slide-up">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 p-2 text-silver hover:text-crisp rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="auth-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SIZE GUIDE MODAL ==================== -->
+  <div id="size-guide-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-charcoal border border-borderline rounded-2xl w-full max-w-xl p-6 sm:p-8 relative shadow-2xl animate-slide-up">
+      <button onclick="closeSizeGuide()" class="absolute top-5 right-5 p-2 text-silver hover:text-crisp rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <span class="text-xs font-mono uppercase tracking-[0.2em] text-silver">Architectural Fit Spec</span>
+      <h3 class="font-display font-bold text-2xl mt-1 mb-4">VELTRIX Oversized Size Chart</h3>
+      <p class="text-xs text-silver mb-5">All VELTRIX garments feature an intentional drop-shoulder boxy silhouette. Select your true size for the signature oversized drape, or size down one for a standard tailored fit.</p>
+      <div class="overflow-x-auto border border-borderline rounded-xl">
+        <table class="w-full text-left text-xs font-mono">
+          <thead class="bg-obsidian text-silver border-b border-borderline">
+            <tr>
+              <th class="py-3 px-4">SIZE</th>
+              <th class="py-3 px-4">CHEST (IN)</th>
+              <th class="py-3 px-4">LENGTH (IN)</th>
+              <th class="py-3 px-4">SHOULDER (IN)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-borderline text-crisp">
+            <tr><td class="py-2.5 px-4 font-bold">XS</td><td class="py-2.5 px-4">42.0</td><td class="py-2.5 px-4">26.5</td><td class="py-2.5 px-4">21.5</td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">S</td><td class="py-2.5 px-4">44.0</td><td class="py-2.5 px-4">27.5</td><td class="py-2.5 px-4">22.5</td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">M</td><td class="py-2.5 px-4">46.0</td><td class="py-2.5 px-4">28.5</td><td class="py-2.5 px-4">23.5</td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">L</td><td class="py-2.5 px-4">48.0</td><td class="py-2.5 px-4">29.5</td><td class="py-2.5 px-4">24.5</td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">XL</td><td class="py-2.5 px-4">50.5</td><td class="py-2.5 px-4">30.5</td><td class="py-2.5 px-4">25.5</td></tr>
+            <tr><td class="py-2.5 px-4 font-bold">XXL</td><td class="py-2.5 px-4">53.0</td><td class="py-2.5 px-4">31.5</td><td class="py-2.5 px-4">26.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // ==================== PRODUCT CATALOG DATA ====================
+    const PRODUCTS = [
+      {
+        id: 'vtx-001',
+        sku: 'VTX-HD-091',
+        name: 'MONOLITH 520GSM BOXY HOODIE',
+        category: 'Hoodies',
+        gender: 'Men',
+        price: 7499,
+        originalPrice: 8999,
+        badge: 'BESTSELLER',
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 142,
+        colors: [
+          { name: 'Obsidian Black', hex: '#0D0D10' },
+          { name: 'Washed Charcoal', hex: '#2D2E34' },
+          { name: 'Bone White', hex: '#EAE8E3' }
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Engineered from custom-milled 520 GSM diagonal loopback French terry. Features a structured double-lined hood without drawstrings, dropped shoulders, and tonal matte puff-print branding across the back yoke.',
+        specs: ['100% Heavyweight Combed Cotton (520 GSM)', 'Enzyme-washed for vintage matte hand-feel', 'Double-lined architectural hood', 'Made in India'],
+        reviews: [
+          { author: 'Aarav M.', city: 'Mumbai', rating: 5, date: '2 days ago', comment: 'The weight on this hoodie is unreal. Easily rivals luxury European streetwear labels.' },
+          { author: 'Rohan K.', city: 'Bengaluru', rating: 5, date: '1 week ago', comment: 'Boxy fit sits right at the waist. Ordered L for a 6ft frame and the drape is immaculate.' }
+        ]
+      },
+      {
+        id: 'vtx-002',
+        sku: 'VTX-TS-042',
+        name: 'ECLIPSE HEAVYWEIGHT OVERSIZED TEE',
+        category: 'Oversized T-Shirts',
+        gender: 'Men',
+        price: 3499,
+        originalPrice: null,
+        badge: 'NEW DROP',
+        isNew: true,
+        rating: 4.8,
+        reviewCount: 98,
+        colors: [
+          { name: 'Obsidian Black', hex: '#0D0D10' },
+          { name: 'Bone White', hex: '#EAE8E3' },
+          { name: 'Slate Grey', hex: '#52525B' }
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Cut in our signature boxy block from 300 GSM compact single-jersey cotton. Finished with a high-ribbed 1.2-inch collar and subtle metallic VELTRIX bar emblem at the nape.',
+        specs: ['300 GSM Compact Organic Cotton', 'High-density ribbed crewneck collar', 'Pre-shrunk & silicone softened', 'Relaxed drop-shoulder cut'],
+        reviews: [
+          { author: 'Kabir S.', city: 'New Delhi', rating: 5, date: '4 days ago', comment: 'Collar holds its shape after multiple washes. Thickest tee in my rotation.' }
+        ]
+      },
+      {
+        id: 'vtx-003',
+        sku: 'VTX-JK-104',
+        name: 'VANGUARD TACTICAL BOMBER JACKET',
+        category: 'Jackets',
+        gender: 'Men',
+        price: 13999,
+        originalPrice: 16499,
+        badge: 'LIMITED',
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 64,
+        colors: [
+          { name: 'Obsidian Black', hex: '#0D0D10' },
+          { name: 'Olive Ash', hex: '#3A3F38' }
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        images: [
+          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Constructed from water-repellent Japanese technical nylon twill with quilted satin lining and custom brushed gunmetal YKK Excella two-way zippers.',
+        specs: ['Water-repellent ballistic nylon shell', 'Two-way gunmetal YKK zippers', 'Utility sleeve pocket with woven VELTRIX tag', 'Cropped boxy flight silhouette'],
+        reviews: [
+          { author: 'Vikramaditya R.', city: 'Hyderabad', rating: 5, date: '1 week ago', comment: 'Hardware and stitching feel ultra-luxe. Worth every rupee.' }
+        ]
+      },
+      {
+        id: 'vtx-004',
+        sku: 'VTX-DN-077',
+        name: 'DISTRESSED SELVEDGE CARGO DENIM',
+        category: 'Jeans',
+        gender: 'Men',
+        price: 8999,
+        originalPrice: null,
+        badge: 'BESTSELLER',
+        isNew: false,
+        rating: 4.7,
+        reviewCount: 81,
+        colors: [
+          { name: 'Washed Charcoal', hex: '#2D2E34' },
+          { name: 'Obsidian Black', hex: '#0D0D10' }
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        images: [
+          'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: '14.5 oz vintage-washed denim engineered with articulated knee pleats, oversized gusseted cargo pockets, and adjustable ankle drawcords for customizable stacking over sneakers.',
+        specs: ['14.5 oz 100% Cotton Rigid Denim', 'Stone & enzyme charcoal wash', '6-pocket architectural cargo construction', 'Custom engraved VELTRIX shank button'],
+        reviews: [
+          { author: 'Devansh P.', city: 'Pune', rating: 5, date: '2 weeks ago', comment: 'Stacks cleanly over chunky sneakers without dragging.' }
+        ]
+      },
+      {
+        id: 'vtx-005',
+        sku: 'VTX-WM-019',
+        name: 'AURA CROPPED SCULPTURAL HOODIE',
+        category: 'Hoodies',
+        gender: 'Women',
+        price: 6799,
+        originalPrice: null,
+        badge: 'NEW DROP',
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 73,
+        colors: [
+          { name: 'Bone White', hex: '#EAE8E3' },
+          { name: 'Obsidian Black', hex: '#0D0D10' }
+        ],
+        sizes: ['XS', 'S', 'M', 'L'],
+        images: [
+          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Tailored with an architectural cropped waist, voluminous balloon sleeves, and 480 GSM brushed fleece interior for effortless luxury street layering.',
+        specs: ['480 GSM Brushed Organic Terry', 'Cropped raw-edge hem with internal elastic', 'Tonal silicone chest crest', 'Designed for Women'],
+        reviews: [
+          { author: 'Ananya S.', city: 'Mumbai', rating: 5, date: '5 days ago', comment: 'So flattering with high-waisted cargos. The bone white shade is super clean.' }
+        ]
+      },
+      {
+        id: 'vtx-006',
+        sku: 'VTX-WM-028',
+        name: 'NOCTURNE OVERSIZED GRAPHIC TEE',
+        category: 'Oversized T-Shirts',
+        gender: 'Women',
+        price: 3799,
+        originalPrice: 4499,
+        badge: 'TRENDING',
+        isNew: true,
+        rating: 4.8,
+        reviewCount: 54,
+        colors: [
+          { name: 'Washed Charcoal', hex: '#2D2E34' },
+          { name: 'Obsidian Black', hex: '#0D0D10' }
+        ],
+        sizes: ['XS', 'S', 'M', 'L', 'XL'],
+        images: [
+          'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Acid-washed charcoal jersey featuring minimalist chrome-ink architectural typography on the back and a fluid oversized drape.',
+        specs: ['280 GSM Acid-Washed Cotton', 'High-density metallic screenprint', 'Unisex / Women relaxed fit'],
+        reviews: [
+          { author: 'Meera N.', city: 'Bengaluru', rating: 5, date: '1 week ago', comment: 'Love the vintage fade and the silver back print.' }
+        ]
+      },
+      {
+        id: 'vtx-007',
+        sku: 'VTX-JK-112',
+        name: 'APEX LEATHER-TRIM VARSITY JACKET',
+        category: 'Jackets',
+        gender: 'Women',
+        price: 15999,
+        originalPrice: null,
+        badge: 'ARCHIVE',
+        isNew: false,
+        rating: 5.0,
+        reviewCount: 39,
+        colors: [
+          { name: 'Obsidian Black', hex: '#0D0D10' },
+          { name: 'Bone White', hex: '#EAE8E3' }
+        ],
+        sizes: ['XS', 'S', 'M', 'L'],
+        images: [
+          'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Heavy melton wool body paired with vegan full-grain matte sleeves, chenille V-crest patch, and custom matte-black snap closures.',
+        specs: ['650 GSM Wool-Blend Melton Body', 'Matte grained sleeves', 'Quilted diamond viscose lining'],
+        reviews: [
+          { author: 'Tara K.', city: 'New Delhi', rating: 5, date: '3 weeks ago', comment: 'A true statement outerwear piece. The monochrome palette goes with everything.' }
+        ]
+      },
+      {
+        id: 'vtx-008',
+        sku: 'VTX-AC-004',
+        name: 'STEALTH NYLON CROSSBODY SLING',
+        category: 'Accessories',
+        gender: 'Unisex',
+        price: 4299,
+        originalPrice: null,
+        badge: 'ESSENTIAL',
+        isNew: true,
+        rating: 4.8,
+        reviewCount: 112,
+        colors: [
+          { name: 'Obsidian Black', hex: '#0D0D10' }
+        ],
+        sizes: ['ONE SIZE'],
+        images: [
+          'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Weatherproof Cordura® ballistic sling bag equipped with a magnetic Fidlock® quick-release buckle, waterproof zippers, and internal tech organizers.',
+        specs: ['1000D Water-Resistant Cordura®', 'Fidlock® German magnetic buckle', 'Adjustable seatbelt-weave strap'],
+        reviews: [
+          { author: 'Siddharth J.', city: 'Mumbai', rating: 5, date: '6 days ago', comment: 'The magnetic buckle is super satisfying and holds my phone, wallet, and AirPods easily.' }
+        ]
+      },
+      {
+        id: 'vtx-009',
+        sku: 'VTX-AC-011',
+        name: 'MONOLITH EMBOSSED TECH CAP',
+        category: 'Accessories',
+        gender: 'Unisex',
+        price: 2499,
+        originalPrice: 2999,
+        badge: null,
+        isNew: false,
+        rating: 4.7,
+        reviewCount: 89,
+        colors: [
+          { name: 'Obsidian Black', hex: '#0D0D10' },
+          { name: 'Slate Grey', hex: '#52525B' }
+        ],
+        sizes: ['ONE SIZE'],
+        images: [
+          'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1534215754734-18e55d13e346?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'Structured 6-panel crown crafted from brushed cotton twill with 3D high-build rubberized VELTRIX insignia and custom engraved metal clasp.',
+        specs: ['100% Brushed Cotton Twill', '3D matte silicone logo', 'Custom engraved brushed steel strap clasp'],
+        reviews: [
+          { author: 'Nikhil V.', city: 'Chennai', rating: 5, date: '2 weeks ago', comment: 'Cleanest minimal cap I own. Great crown depth.' }
+        ]
+      },
+      {
+        id: 'vtx-010',
+        sku: 'VTX-DN-083',
+        name: 'SHADOW WIDE-LEG RAW DENIM',
+        category: 'Jeans',
+        gender: 'Women',
+        price: 8299,
+        originalPrice: null,
+        badge: 'NEW DROP',
+        isNew: true,
+        rating: 4.9,
+        reviewCount: 47,
+        colors: [
+          { name: 'Obsidian Black', hex: '#0D0D10' },
+          { name: 'Bone White', hex: '#EAE8E3' }
+        ],
+        sizes: ['XS', 'S', 'M', 'L'],
+        images: [
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85',
+          'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85'
+        ],
+        description: 'High-waisted full-length puddle-hem wide-leg denim tailored in 13.5 oz sulfur-dyed black denim with subtle tonal stitch detailing.',
+        specs: ['13.5 oz Sulfur-Dyed Denim', 'High-rise architectural waistband', 'Full-length wide silhouette'],
+        reviews: [
+          { author: 'Diya R.', city: 'Mumbai', rating: 5, date: '4 days ago', comment: 'The drape on the leg is editorial perfection.' }
+        ]
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let state = {
+      view: 'home', // 'home' | 'shop' | 'product' | 'cart' | 'checkout' | 'order-success' | 'about' | 'contact' | 'faq' | 'shipping' | 'privacy'
+      selectedProductId: null,
+      selectedSize: 'M',
+      selectedColorIndex: 0,
+      selectedImageIndex: 0,
+      filters: {
+        category: 'All',
+        size: 'All',
+        color: 'All',
+        maxPrice: 20000,
+        sort: 'featured'
+      },
+      cart: JSON.parse(localStorage.getItem('veltrix_cart') || '[]'),
+      wishlist: JSON.parse(localStorage.getItem('veltrix_wishlist') || '["vtx-001", "vtx-003"]'),
+      user: JSON.parse(localStorage.getItem('veltrix_user') || 'null'),
+      promoCode: '',
+      promoDiscount: 0,
+      lastOrder: null,
+      authMode: 'login' // 'login' | 'register'
+    };
+
+    // ==================== CURRENCY & HELPERS ====================
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    function saveState() {
+      localStorage.setItem('veltrix_cart', JSON.stringify(state.cart));
+      localStorage.setItem('veltrix_wishlist', JSON.stringify(state.wishlist));
+      if (state.user) {
+        localStorage.setItem('veltrix_user', JSON.stringify(state.user));
+      } else {
+        localStorage.removeItem('veltrix_user');
+      }
+      updateHeaderBadges();
+    }
+
+    function updateHeaderBadges() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const cartBadge = document.getElementById('cart-badge');
+      const drawerCount = document.getElementById('drawer-cart-count');
+      if (cartBadge) cartBadge.textContent = totalItems;
+      if (drawerCount) drawerCount.textContent = totalItems;
+
+      const wishBadge = document.getElementById('wishlist-badge');
+      if (wishBadge) {
+        if (state.wishlist.length > 0) {
+          wishBadge.textContent = state.wishlist.length;
+          wishBadge.classList.remove('hidden');
+        } else {
+          wishBadge.classList.add('hidden');
+        }
+      }
+
+      const userLabel = document.getElementById('user-header-name');
+      if (userLabel) {
+        userLabel.textContent = state.user ? state.user.name.split(' ')[0] : '';
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-surface border border-borderline text-crisp px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-medium animate-slide-up';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-crisp"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigate(view, params = {}) {
+      state.view = view;
+
+      if (view === 'shop' && params.category) {
+        state.filters.category = params.category;
+      }
+
+      if (view === 'product' && params.productId) {
+        state.selectedProductId = params.productId;
+        const prod = PRODUCTS.find(p => p.id === params.productId);
+        state.selectedSize = prod && prod.sizes.includes('M') ? 'M' : (prod ? prod.sizes[0] : 'M');
+        state.selectedColorIndex = 0;
+        state.selectedImageIndex = 0;
+      }
+
+      // Update active nav styling
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('text-crisp', 'border-crisp');
+        btn.classList.add('text-silver', 'border-transparent');
+      });
+
+      const activeKey = view === 'shop'
+        ? (state.filters.category === 'Oversized T-Shirts' ? 'tees' : state.filters.category === 'Hoodies' ? 'hoodies' : 'shop')
+        : view;
+      const activeBtn = document.querySelector(`[data-nav="${activeKey}"]`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-silver', 'border-transparent');
+        activeBtn.classList.add('text-crisp', 'border-crisp');
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // ==================== CART & WISHLIST ACTIONS ====================
+    function addToCart(productId, size = null, colorName = null, openDrawer = true) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const chosenSize = size || (product.sizes.includes('M') ? 'M' : product.sizes[0]);
+      const chosenColor = colorName || product.colors[0].name;
+
+      const existing = state.cart.find(item => item.productId === productId && item.size === chosenSize && item.color === chosenColor);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          productId,
+          size: chosenSize,
+          color: chosenColor,
+          qty: 1
+        });
+      }
+
+      saveState();
+      renderCartDrawer();
+      if (state.view === 'cart') render();
+      showToast(`Added ${product.name} (${chosenSize}) to bag`);
+      if (openDrawer) openCartDrawer();
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      renderCartDrawer();
+      if (state.view === 'cart' || state.view === 'checkout') render();
+    }
+
+    function removeFromCart(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      renderCartDrawer();
+      if (state.view === 'cart' || state.view === 'checkout') render();
+      showToast('Item removed from bag');
+    }
+
+    function toggleWishlist(productId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.wishlist.indexOf(productId);
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast(`Removed ${prod ? prod.name : 'item'} from saved`);
+      } else {
+        state.wishlist.push(productId);
+        showToast(`Saved ${prod ? prod.name : 'item'} to wishlist`);
+      }
+      saveState();
+      renderWishlistDrawer();
+      render();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+      const shipping = subtotal === 0 || subtotal >= 4999 ? 0 : 199;
+      const discount = Math.round(subtotal * state.promoDiscount);
+      const total = Math.max(0, subtotal - discount + shipping);
+      return { subtotal, shipping, discount, total };
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-drawer-footer');
+      const { subtotal, shipping, total } = getCartTotals();
+
+      // Shipping progress bar
+      const threshold = 4999;
+      const pct = Math.min(100, (subtotal / threshold) * 100);
+      document.getElementById('shipping-progress-bar').style.width = `${pct}%`;
+      document.getElementById('shipping-progress-text').innerHTML = subtotal >= threshold
+        ? `<span class="text-crisp font-medium">✓ You've unlocked complimentary express shipping!</span>`
+        : `Add <strong class="text-crisp">${formatINR(threshold - subtotal)}</strong> more for complimentary express shipping.`;
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-surface border border-borderline flex items-center justify-center text-silver">
+              <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg">Your bag is empty</h4>
+            <p class="text-xs text-silver max-w-xs">Explore our latest heavyweight capsules and architectural silhouettes.</p>
+            <button onclick="closeCartDrawer(); navigate('shop')" class="mt-2 px-6 py-3 rounded-xl bg-crisp text-obsidian text-xs font-bold uppercase tracking-[0.16em]">
+              Explore Collection
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : formatINR(shipping);
+      document.getElementById('cart-total').textContent = formatINR(total);
+
+      container.innerHTML = state.cart.map((item, idx) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        if (!prod) return '';
+        return `
+          <div class="flex gap-4 p-3.5 rounded-2xl bg-obsidian border border-borderline">
+            <img src="${prod.images[0]}" alt="${prod.name}" class="w-20 h-24 object-cover rounded-xl bg-surface shrink-0" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h5 class="text-xs font-semibold text-crisp leading-snug truncate">${prod.name}</h5>
+                  <button onclick="removeFromCart(${idx})" class="text-silver hover:text-crisp p-0.5">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <p class="text-[11px] font-mono text-silver mt-1">${item.color} • Size ${item.size}</p>
+              </div>
+              <div class="flex items-center justify-between mt-3">
+                <div class="flex items-center border border-borderline rounded-lg bg-charcoal">
+                  <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 text-xs text-silver hover:text-crisp">−</button>
+                  <span class="px-2 text-xs font-mono">${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 text-xs text-silver hover:text-crisp">+</button>
+                </div>
+                <span class="text-xs font-mono font-semibold text-crisp">${formatINR(prod.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openWishlistDrawer() {
+      renderWishlistDrawer();
+      document.getElementById('wishlist-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('wishlist-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeWishlistDrawer() {
+      document.getElementById('wishlist-drawer-backdrop').classList.add('hidden');
+      document.getElementById('wishlist-drawer').classList.add('translate-x-full');
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById('wishlist-items-container');
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-surface border border-borderline flex items-center justify-center text-silver">
+              <i data-lucide="heart" class="w-7 h-7"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg">No saved pieces yet</h4>
+            <p class="text-xs text-silver max-w-xs">Tap the heart icon on any piece to curate your personal VELTRIX wishlist.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (!prod) return '';
+        return `
+          <div class="flex gap-4 p-3.5 rounded-2xl bg-obsidian border border-borderline">
+            <img src="${prod.images[0]}" onclick="closeWishlistDrawer(); navigate('product', { productId: '${prod.id}' })" class="w-20 h-24 object-cover rounded-xl cursor-pointer shrink-0" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between gap-2">
+                  <h5 onclick="closeWishlistDrawer(); navigate('product', { productId: '${prod.id}' })" class="text-xs font-semibold text-crisp hover:underline cursor-pointer truncate">${prod.name}</h5>
+                  <button onclick="toggleWishlist('${prod.id}')" class="text-silver hover:text-crisp">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <p class="text-xs font-mono text-silver mt-1">${formatINR(prod.price)}</p>
+              </div>
+              <button onclick="closeWishlistDrawer(); addToCart('${prod.id}')" class="mt-2 w-full py-2 rounded-lg bg-surface hover:bg-crisp text-crisp hover:text-obsidian border border-borderline text-[11px] font-semibold uppercase tracking-wider transition">
+                Move To Bag
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function proceedToCheckout() {
+      if (state.cart.length === 0) {
+        showToast('Your bag is empty');
+        return;
+      }
+      navigate('checkout');
+    }
+
+    // ==================== LIVE SEARCH ====================
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      const input = document.getElementById('live-search-input');
+      input.value = '';
+      handleLiveSearch('');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.add('hidden');
+    }
+
+    function handleLiveSearch(query) {
+      const q = query.trim().toLowerCase();
+      const resultsBox = document.getElementById('live-search-results');
+      const matches = q
+        ? PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
+        : PRODUCTS.slice(0, 4);
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<p class="text-center text-sm text-silver py-8">No pieces matched "${query}". Try searching "Hoodie", "Oversized", or "Denim".</p>`;
+        return;
+      }
+
+      resultsBox.innerHTML = `
+        <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-silver mb-2">${q ? `Matches (${matches.length})` : 'Popular Searches'}</p>
+        ${matches.map(p => `
+          <div onclick="closeSearchModal(); navigate('product', { productId: '${p.id}' })" class="flex items-center gap-4 p-2.5 rounded-xl hover:bg-surface cursor-pointer transition">
+            <img src="${p.images[0]}" class="w-12 h-14 object-cover rounded-lg" />
+            <div class="flex-1 min-w-0">
+              <h5 class="text-xs font-semibold text-crisp truncate">${p.name}</h5>
+              <p class="text-[11px] text-silver">${p.category} • ${p.gender}</p>
+            </div>
+            <span class="text-xs font-mono font-semibold text-crisp">${formatINR(p.price)}</span>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    // ==================== AUTH MODAL ====================
+    function openAuthModal() {
+      renderAuthModal();
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function switchAuthMode(mode) {
+      state.authMode = mode;
+      renderAuthModal();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const email = formData.get('email');
+      const name = formData.get('name') || email.split('@')[0].toUpperCase();
+      state.user = { name, email, tier: 'VANGUARD MEMBER' };
+      saveState();
+      closeAuthModal();
+      showToast(`Welcome to VELTRIX, ${name}`);
+    }
+
+    function handleLogout() {
+      state.user = null;
+      saveState();
+      closeAuthModal();
+      showToast('Signed out of VELTRIX account');
+    }
+
+    function renderAuthModal() {
+      const box = document.getElementById('auth-modal-content');
+      if (state.user) {
+        box.innerHTML = `
+          <div class="text-center space-y-4 py-4">
+            <div class="w-16 h-16 rounded-2xl bg-crisp text-obsidian font-display font-extrabold text-2xl flex items-center justify-center mx-auto">
+              ${state.user.name.charAt(0)}
+            </div>
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-emerald-400">${state.user.tier}</span>
+              <h3 class="font-display font-bold text-2xl mt-1">${state.user.name}</h3>
+              <p class="text-xs text-silver mt-1">${state.user.email}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian border border-borderline text-left text-xs space-y-2">
+              <div class="flex justify-between"><span class="text-silver">Member Privilege</span><span class="text-crisp font-mono">10% OFF (VELTRIX10)</span></div>
+              <div class="flex justify-between"><span class="text-silver">Saved Items</span><span class="text-crisp font-mono">${state.wishlist.length} Pieces</span></div>
+            </div>
+            <button onclick="handleLogout()" class="w-full py-3 rounded-xl border border-borderline text-xs font-semibold uppercase tracking-[0.16em] text-silver hover:text-crisp hover:bg-surface transition">
+              Sign Out
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const isLogin = state.authMode === 'login';
+      box.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-silver">VELTRIX ID</span>
+            <h3 class="font-display font-bold text-2xl mt-1">${isLogin ? 'Sign In To Account' : 'Create Member ID'}</h3>
+          </div>
+          <div class="grid grid-cols-2 p-1 bg-obsidian rounded-xl border border-borderline text-xs font-medium">
+            <button onclick="switchAuthMode('login')" class="py-2 rounded-lg transition ${isLogin ? 'bg-surface text-crisp' : 'text-silver'}">Sign In</button>
+            <button onclick="switchAuthMode('register')" class="py-2 rounded-lg transition ${!isLogin ? 'bg-surface text-crisp' : 'text-silver'}">Register</button>
+          </div>
+          <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+            ${!isLogin ? `
+              <div>
+                <label class="block text-xs text-silver mb-1.5">Full Name</label>
+                <input name="name" type="text" required placeholder="Aarav Malhotra" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-xs text-silver mb-1.5">Email Address</label>
+              <input name="email" type="email" required placeholder="client@veltrix.in" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+            </div>
+            <div>
+              <label class="block text-xs text-silver mb-1.5">Password</label>
+              <input name="password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.18em] rounded-xl hover:bg-zinc-200 transition">
+              ${isLogin ? 'Access Account' : 'Join VELTRIX'}
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function openSizeGuide() {
+      document.getElementById('size-guide-modal').classList.remove('hidden');
+    }
+    function closeSizeGuide() {
+      document.getElementById('size-guide-modal').classList.add('hidden');
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to the VELTRIX Private Vanguard list.');
+    }
+
+    // ==================== REUSABLE PRODUCT CARD COMPONENT ====================
+    function renderProductCard(product) {
+      const isSaved = state.wishlist.includes(product.id);
+      return `
+        <article class="group bg-charcoal border border-borderline rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:border-zinc-600">
+          <!-- Product Image Wrapper -->
+          <div onclick="navigate('product', { productId: '${product.id}' })" class="relative aspect-[4/5] bg-surface overflow-hidden cursor-pointer">
+            <img src="${product.images[0]}" alt="${product.name}" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x750/18181C/FAFAFA?text=VELTRIX'"
+                 class="w-full h-full object-cover product-card-img product-card-img-primary" />
+            
+            <!-- Top Badges -->
+            <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+              ${product.badge ? `<span class="px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-md border border-borderline text-[10px] font-mono uppercase tracking-[0.16em] text-crisp">${product.badge}</span>` : ''}
+            </div>
+
+            <!-- Wishlist Heart -->
+            <button onclick="toggleWishlist('${product.id}', event)" aria-label="Save to Wishlist"
+                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-obsidian/80 backdrop-blur-md border border-borderline flex items-center justify-center text-crisp hover:scale-105 transition">
+              <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-crisp text-crisp' : 'text-silver'}"></i>
+            </button>
+
+            <!-- Quick Add Overlay Button -->
+            <div class="absolute inset-x-3 bottom-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+              <button onclick="event.stopPropagation(); addToCart('${product.id}')"
+                      class="w-full py-3 rounded-xl bg-crisp/95 hover:bg-crisp text-obsidian font-bold text-[11px] uppercase tracking-[0.16em] shadow-xl backdrop-blur-md flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Quick Add
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Info -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-silver mb-1">
+                <span>${product.category}</span>
+                <span class="flex items-center gap-1 text-crisp">
+                  <i data-lucide="star" class="w-3 h-3 fill-crisp"></i> ${product.rating} <span class="text-silver">(${product.reviewCount})</span>
+                </span>
+              </div>
+              <h3 onclick="navigate('product', { productId: '${product.id}' })" class="font-display font-bold text-sm sm:text-base text-crisp hover:text-silver cursor-pointer transition leading-snug">
+                ${product.name}
+              </h3>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-borderline/70">
+              <div class="flex items-baseline gap-2 font-mono">
+                <span class="text-sm sm:text-base font-semibold text-crisp">${formatINR(product.price)}</span>
+                ${product.originalPrice ? `<span class="text-xs text-zinc-500 line-through">${formatINR(product.originalPrice)}</span>` : ''}
+              </div>
+              <!-- Color Swatches Preview -->
+              <div class="flex items-center gap-1.5">
+                ${product.colors.map(c => `<span class="w-3 h-3 rounded-full border border-zinc-600" style="background-color: ${c.hex}" title="${c.name}"></span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ==================== VIEW 1: HOME PAGE ====================
+    function renderHomeView() {
+      const trendingProducts = PRODUCTS.slice(0, 4);
+      const newArrivals = PRODUCTS.filter(p => p.isNew).slice(0, 4);
+
+      return `
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[86vh] flex items-center border-b border-borderline overflow-hidden">
+          <!-- Editorial Dark Streetwear Backdrop -->
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1920&q=85"
+               alt="VELTRIX Editorial Campaign"
+               class="absolute inset-0 w-full h-full object-cover object-center opacity-50 scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/40"></div>
+
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+            <div class="max-w-2xl space-y-6 animate-slide-up">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface/80 backdrop-blur-md border border-borderline text-[11px] font-mono uppercase tracking-[0.22em] text-silver">
+                <span class="w-2 h-2 rounded-full bg-crisp"></span>
+                <span>COLLECTION 04 // OBSIDIAN ARCHITECT</span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.95] text-crisp">
+                DEFINE YOUR STYLE.
+              </h1>
+
+              <p class="text-base sm:text-lg text-silver max-w-lg leading-relaxed font-light">
+                Luxury streetwear engineered in heavyweight 520 GSM organic textiles, brutalist proportions, and uncompromising monochrome precision.
+              </p>
+
+              <div class="pt-3 flex flex-wrap items-center gap-4">
+                <button onclick="navigate('shop', { category: 'All' })"
+                        class="px-8 py-4 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.2em] hover:bg-zinc-200 transition flex items-center gap-2.5 shadow-2xl">
+                  <span>Shop Now</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="navigate('shop', { category: 'Hoodies' })"
+                        class="px-8 py-4 rounded-xl bg-surface/80 backdrop-blur-md border border-borderline text-crisp font-semibold text-xs uppercase tracking-[0.2em] hover:border-crisp transition">
+                  Explore Drop 04
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MARQUEE TICKER -->
+        <div class="bg-charcoal border-b border-borderline py-3.5 overflow-hidden select-none">
+          <div class="flex whitespace-nowrap animate-marquee font-mono text-xs uppercase tracking-[0.25em] text-silver">
+            <span class="mx-8">520 GSM HEAVYWEIGHT COTTON</span> •
+            <span class="mx-8">ARCHITECTURAL BOXY SILHOUETTES</span> •
+            <span class="mx-8">LIMITED CAPSULE RELEASES</span> •
+            <span class="mx-8">DESIGNED IN MUMBAI</span> •
+            <span class="mx-8">COMPLIMENTARY SHIPPING ABOVE ₹4,999</span> •
+            <span class="mx-8">520 GSM HEAVYWEIGHT COTTON</span> •
+            <span class="mx-8">ARCHITECTURAL BOXY SILHOUETTES</span> •
+            <span class="mx-8">LIMITED CAPSULE RELEASES</span> •
+            <span class="mx-8">DESIGNED IN MUMBAI</span> •
+          </div>
+        </div>
+
+        <!-- FEATURED COLLECTIONS GRID -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Curated Silos</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">Featured Collections</h2>
+            </div>
+            <button onclick="navigate('shop', { category: 'All' })" class="text-xs font-mono uppercase tracking-[0.18em] text-silver hover:text-crisp flex items-center gap-1.5">
+              <span>View Full Catalog</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            ${[
+              { title: 'Oversized Tees', cat: 'Oversized T-Shirts', count: '300 GSM Jersey', img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80' },
+              { title: 'Heavy Hoodies', cat: 'Hoodies', count: '520 GSM Terry', img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80' },
+              { title: 'Outerwear', cat: 'Jackets', count: 'Technical Nylon', img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80' },
+              { title: 'Cargo Denim', cat: 'Jeans', count: '14.5oz Selvedge', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80' }
+            ].map(col => `
+              <div onclick="navigate('shop', { category: '${col.cat}' })" class="group relative h-80 rounded-2xl overflow-hidden border border-borderline cursor-pointer bg-surface">
+                <img src="${col.img}" alt="${col.title}" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                  <div>
+                    <p class="text-[11px] font-mono uppercase tracking-[0.18em] text-silver">${col.count}</p>
+                    <h3 class="font-display font-bold text-xl text-crisp mt-0.5">${col.title}</h3>
+                  </div>
+                  <span class="w-9 h-9 rounded-full bg-crisp text-obsidian flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- TRENDING & BEST SELLERS -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Most Coveted</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">Best Sellers</h2>
+            </div>
+            <button onclick="navigate('shop', { category: 'All' })" class="text-xs font-mono uppercase tracking-[0.18em] text-silver hover:text-crisp flex items-center gap-1.5">
+              <span>Shop All Best Sellers</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${trendingProducts.map(renderProductCard).join('')}
+          </div>
+        </section>
+
+        <!-- EDITORIAL MANIFESTO BANNER -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+          <div class="relative rounded-3xl overflow-hidden border border-borderline bg-charcoal grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-center space-y-6">
+              <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Atelier Philosophy</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                ENGINEERED FOR PRESENCE.
+              </h2>
+              <p class="text-sm sm:text-base text-silver leading-relaxed">
+                Every VELTRIX garment is developed from custom-spun yarns, enzyme-washed for an unmistakable matte drape, and finished with gunmetal hardware. No loud logos—only pure proportion and fabric authority.
+              </p>
+              <div class="grid grid-cols-3 gap-4 pt-2 border-t border-borderline">
+                <div>
+                  <p class="font-display font-bold text-2xl text-crisp">520</p>
+                  <p class="text-[11px] font-mono text-silver uppercase">GSM Heavy Terry</p>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-2xl text-crisp">100%</p>
+                  <p class="text-[11px] font-mono text-silver uppercase">Combed Organic</p>
+                </div>
+                <div>
+                  <p class="font-display font-bold text-2xl text-crisp">48H</p>
+                  <p class="text-[11px] font-mono text-silver uppercase">Express Dispatch</p>
+                </div>
+              </div>
+              <div class="pt-2">
+                <button onclick="navigate('about')" class="px-6 py-3.5 rounded-xl border border-crisp text-xs font-bold uppercase tracking-[0.18em] text-crisp hover:bg-crisp hover:text-obsidian transition">
+                  Discover Our Craft
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-6 relative min-h-[340px]">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=85" alt="VELTRIX Lookbook" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-charcoal lg:via-transparent"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW ARRIVALS -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Season 2026</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl mt-1">New Arrivals</h2>
+            </div>
+            <button onclick="navigate('shop', { category: 'All' })" class="text-xs font-mono uppercase tracking-[0.18em] text-silver hover:text-crisp flex items-center gap-1.5">
+              <span>Explore New In</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${newArrivals.map(renderProductCard).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== VIEW 2: SHOP PAGE ====================
+    function updateFilter(key, value) {
+      state.filters[key] = value;
+      render();
+    }
+
+    function resetFilters() {
+      state.filters = {
+        category: 'All',
+        size: 'All',
+        color: 'All',
+        maxPrice: 20000,
+        sort: 'featured'
+      };
+      render();
+    }
+
+    function renderShopView() {
+      const categories = ['All', 'Men', 'Women', 'Oversized T-Shirts', 'Hoodies', 'Jackets', 'Jeans', 'Accessories'];
+      const sizes = ['All', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
+      const colors = ['All', 'Obsidian Black', 'Washed Charcoal', 'Bone White', 'Slate Grey', 'Olive Ash'];
+
+      // Filter products
+      let filtered = PRODUCTS.filter(p => {
+        if (state.filters.category !== 'All') {
+          if (state.filters.category === 'Men' || state.filters.category === 'Women') {
+            if (p.gender !== state.filters.category && p.gender !== 'Unisex') return false;
+          } else if (p.category !== state.filters.category) {
+            return false;
+          }
+        }
+        if (state.filters.size !== 'All' && !p.sizes.includes(state.filters.size)) return false;
+        if (state.filters.color !== 'All' && !p.colors.some(c => c.name === state.filters.color)) return false;
+        if (p.price > state.filters.maxPrice) return false;
+        return true;
+      });
+
+      // Sort products
+      if (state.filters.sort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.filters.sort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.filters.sort === 'popular') {
+        filtered.sort((a, b) => b.reviewCount - a.reviewCount);
+      } else if (state.filters.sort === 'newest') {
+        filtered.sort((a, b) => (b.isNew === a.isNew ? 0 : b.isNew ? 1 : -1));
+      }
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 animate-fade-in">
+          <!-- Page Title & Breadcrumb -->
+          <div class="pb-8 border-b border-borderline flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-[0.2em] text-silver mb-2">VELTRIX ARCHIVE // ${state.filters.category.toUpperCase()}</p>
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl">The Collection</h1>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-mono text-silver">${filtered.length} Pieces</span>
+              <select onchange="updateFilter('sort', this.value)" class="px-4 py-2.5 bg-charcoal border border-borderline rounded-xl text-xs font-medium text-crisp focus:outline-none focus:border-crisp">
+                <option value="featured" ${state.filters.sort === 'featured' ? 'selected' : ''}>Sort: Featured</option>
+                <option value="newest" ${state.filters.sort === 'newest' ? 'selected' : ''}>Sort: Newest Drop</option>
+                <option value="popular" ${state.filters.sort === 'popular' ? 'selected' : ''}>Sort: Most Popular</option>
+                <option value="price-asc" ${state.filters.sort === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                <option value="price-desc" ${state.filters.sort === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Horizontal Category Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-6 border-b border-borderline">
+            ${categories.map(cat => `
+              <button onclick="updateFilter('category', '${cat}')"
+                      class="px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition border ${state.filters.category === cat ? 'bg-crisp text-obsidian border-crisp font-bold' : 'bg-charcoal text-silver border-borderline hover:text-crisp'}">
+                ${cat}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Main Grid: Sidebar Filters + Product Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+            
+            <!-- Filter Sidebar -->
+            <aside class="lg:col-span-3 space-y-6">
+              <div class="p-5 rounded-2xl bg-charcoal border border-borderline space-y-6">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-mono uppercase tracking-[0.2em] text-crisp">Filters</h3>
+                  <button onclick="resetFilters()" class="text-[11px] text-silver hover:text-crisp underline">Reset</button>
+                </div>
+
+                <!-- Size Filter -->
+                <div class="space-y-2.5">
+                  <label class="text-xs font-medium text-silver">Size</label>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${sizes.map(sz => `
+                      <button onclick="updateFilter('size', '${sz}')"
+                              class="py-2 rounded-lg text-xs font-mono border transition ${state.filters.size === sz ? 'bg-crisp text-obsidian border-crisp font-bold' : 'bg-obsidian text-silver border-borderline hover:text-crisp'}">
+                        ${sz}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Color Filter -->
+                <div class="space-y-2.5">
+                  <label class="text-xs font-medium text-silver">Colorway</label>
+                  <div class="space-y-1.5">
+                    ${colors.map(col => `
+                      <button onclick="updateFilter('color', '${col}')"
+                              class="w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition ${state.filters.color === col ? 'bg-surface text-crisp font-semibold border border-borderline' : 'text-silver hover:text-crisp'}">
+                        <span>${col}</span>
+                        ${state.filters.color === col ? '<span class="w-1.5 h-1.5 rounded-full bg-crisp"></span>' : ''}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Max Price Range -->
+                <div class="space-y-2.5">
+                  <div class="flex justify-between text-xs">
+                    <span class="text-silver">Max Price</span>
+                    <span class="font-mono text-crisp">${formatINR(state.filters.maxPrice)}</span>
+                  </div>
+                  <input type="range" min="2500" max="20000" step="500" value="${state.filters.maxPrice}"
+                         onchange="updateFilter('maxPrice', Number(this.value))"
+                         class="w-full accent-white bg-obsidian cursor-pointer" />
+                  <div class="flex justify-between text-[10px] font-mono text-zinc-500">
+                    <span>₹2,500</span>
+                    <span>₹20,000</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <div class="lg:col-span-9">
+              ${filtered.length === 0 ? `
+                <div class="p-16 rounded-2xl bg-charcoal border border-borderline text-center space-y-4">
+                  <h3 class="font-display font-bold text-2xl">No pieces match your filter criteria</h3>
+                  <p class="text-sm text-silver">Try adjusting your size, colorway, or price ceiling.</p>
+                  <button onclick="resetFilters()" class="px-6 py-3 rounded-xl bg-crisp text-obsidian text-xs font-bold uppercase tracking-[0.16em]">Reset Filters</button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                  ${filtered.map(renderProductCard).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== VIEW 3: PRODUCT DETAILS PAGE ====================
+    function selectProductOption(type, value) {
+      if (type === 'size') state.selectedSize = value;
+      if (type === 'color') state.selectedColorIndex = value;
+      if (type === 'image') state.selectedImageIndex = value;
+      render();
+    }
+
+    function handleAddReview(e, productId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      product.reviews.unshift({
+        author: fd.get('author'),
+        city: fd.get('city') || 'India',
+        rating: Number(fd.get('rating')),
+        date: 'Just now',
+        comment: fd.get('comment')
+      });
+      product.reviewCount += 1;
+      showToast('Thank you! Your review has been published.');
+      render();
+    }
+
+    function renderProductDetailView() {
+      const product = PRODUCTS.find(p => p.id === state.selectedProductId) || PRODUCTS[0];
+      const activeColor = product.colors[state.selectedColorIndex] || product.colors[0];
+      const activeImg = product.images[state.selectedImageIndex] || product.images[0];
+      const isSaved = state.wishlist.includes(product.id);
+      const related = PRODUCTS.filter(p => p.id !== product.id && (p.category === product.category || p.gender === product.gender)).slice(0, 4);
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 animate-fade-in">
+          <!-- Breadcrumb -->
+          <div class="flex items-center gap-2 text-xs font-mono text-silver mb-8">
+            <button onclick="navigate('home')" class="hover:text-crisp">HOME</button>
+            <span>/</span>
+            <button onclick="navigate('shop', { category: '${product.category}' })" class="hover:text-crisp uppercase">${product.category}</button>
+            <span>/</span>
+            <span class="text-crisp truncate">${product.sku}</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+            <!-- Left: Multi-Image Gallery -->
+            <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4">
+              <!-- Thumbnails -->
+              <div class="flex sm:flex-col gap-3 overflow-x-auto sm:w-20 shrink-0">
+                ${product.images.map((img, i) => `
+                  <button onclick="selectProductOption('image', ${i})"
+                          class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 transition shrink-0 ${state.selectedImageIndex === i ? 'border-crisp' : 'border-borderline opacity-60 hover:opacity-100'}">
+                    <img src="${img}" class="w-full h-full object-cover" />
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Main Stage Image -->
+              <div class="flex-1 aspect-[4/5] rounded-2xl overflow-hidden bg-surface border border-borderline relative">
+                <img src="${activeImg}" alt="${product.name}" class="w-full h-full object-cover" />
+                ${product.badge ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-md bg-obsidian/85 border border-borderline text-[11px] font-mono uppercase tracking-[0.18em]">${product.badge}</span>` : ''}
+              </div>
+            </div>
+
+            <!-- Right: Product Info & Purchase Controls -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono text-silver mb-2">
+                  <span>SKU: ${product.sku}</span>
+                  <span class="flex items-center gap-1 text-crisp">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-crisp"></i> ${product.rating} (${product.reviewCount} Reviews)
+                  </span>
+                </div>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">${product.name}</h1>
+                <div class="flex items-baseline gap-3 mt-3 font-mono">
+                  <span class="text-2xl font-bold text-crisp">${formatINR(product.price)}</span>
+                  ${product.originalPrice ? `<span class="text-sm text-zinc-500 line-through">${formatINR(product.originalPrice)}</span>` : ''}
+                  <span class="text-[11px] text-silver">(Incl. of all taxes)</span>
+                </div>
+              </div>
+
+              <p class="text-sm text-silver leading-relaxed border-t border-borderline pt-5">
+                ${product.description}
+              </p>
+
+              <!-- Color Selector -->
+              <div class="space-y-2.5">
+                <div class="flex justify-between text-xs">
+                  <span class="text-silver uppercase tracking-wider font-mono">Colorway</span>
+                  <span class="text-crisp font-medium">${activeColor.name}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  ${product.colors.map((c, idx) => `
+                    <button onclick="selectProductOption('color', ${idx})"
+                            class="w-9 h-9 rounded-full p-0.5 border-2 transition ${state.selectedColorIndex === idx ? 'border-crisp scale-105' : 'border-transparent'}"
+                            title="${c.name}">
+                      <span class="block w-full h-full rounded-full border border-zinc-700" style="background-color: ${c.hex}"></span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Size Selector -->
+              <div class="space-y-2.5">
+                <div class="flex justify-between text-xs">
+                  <span class="text-silver uppercase tracking-wider font-mono">Select Size</span>
+                  <button onclick="openSizeGuide()" class="text-crisp underline flex items-center gap-1">
+                    <i data-lucide="ruler" class="w-3.5 h-3.5"></i> Size Guide
+                  </button>
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                  ${product.sizes.map(sz => `
+                    <button onclick="selectProductOption('size', '${sz}')"
+                            class="py-3 rounded-xl text-xs font-mono border transition ${state.selectedSize === sz ? 'bg-crisp text-obsidian border-crisp font-bold' : 'bg-charcoal text-silver border-borderline hover:border-zinc-500 hover:text-crisp'}">
+                      ${sz}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- CTA Buttons -->
+              <div class="pt-2 space-y-3">
+                <div class="flex gap-3">
+                  <button onclick="addToCart('${product.id}', '${state.selectedSize}', '${activeColor.name}', true)"
+                          class="flex-1 py-4 px-6 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.18em] hover:bg-zinc-200 transition flex items-center justify-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add To Bag
+                  </button>
+                  <button onclick="toggleWishlist('${product.id}')"
+                          class="w-14 rounded-xl bg-charcoal border border-borderline hover:border-crisp flex items-center justify-center transition"
+                          aria-label="Save to Wishlist">
+                    <i data-lucide="heart" class="w-5 h-5 ${isSaved ? 'fill-crisp text-crisp' : 'text-silver'}"></i>
+                  </button>
+                </div>
+                <button onclick="addToCart('${product.id}', '${state.selectedSize}', '${activeColor.name}', false); navigate('checkout')"
+                        class="w-full py-4 px-6 rounded-xl bg-surface hover:bg-zinc-800 border border-borderline text-crisp font-bold text-xs uppercase tracking-[0.18em] transition">
+                  Buy Now — Express Checkout
+                </button>
+              </div>
+
+              <!-- Construction Specs -->
+              <div class="p-5 rounded-2xl bg-charcoal border border-borderline space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-[0.18em] text-crisp">Garment Specifications</h4>
+                <ul class="space-y-2 text-xs text-silver">
+                  ${product.specs.map(s => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-crisp"></span>${s}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- CUSTOMER REVIEWS SECTION -->
+          <div class="mt-20 pt-16 border-t border-borderline grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs font-mono uppercase tracking-[0.2em] text-silver">Verified Feedback</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl">Client Reviews (${product.reviewCount})</h3>
+              <div class="flex items-center gap-3">
+                <span class="font-display font-extrabold text-4xl text-crisp">${product.rating}</span>
+                <div class="text-xs text-silver">
+                  <div class="flex text-crisp mb-0.5">★★★★★</div>
+                  <span>Based on verified Indian orders</span>
+                </div>
+              </div>
+
+              <!-- Write Review Form -->
+              <form onsubmit="handleAddReview(event, '${product.id}')" class="p-5 rounded-2xl bg-charcoal border border-borderline space-y-3 mt-4">
+                <h4 class="text-xs font-mono uppercase tracking-[0.16em] text-crisp">Write a Review</h4>
+                <div class="grid grid-cols-2 gap-3">
+                  <input name="author" required placeholder="Your Name" class="px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none focus:border-crisp" />
+                  <input name="city" placeholder="City (e.g. Mumbai)" class="px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none focus:border-crisp" />
+                </div>
+                <select name="rating" class="w-full px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none">
+                  <option value="5">★★★★★ — 5.0 Exceptional Fit & Fabric</option>
+                  <option value="4">★★★★☆ — 4.0 Great Quality</option>
+                </select>
+                <textarea name="comment" required rows="3" placeholder="Share your experience with the silhouette, GSM weight, and sizing..." class="w-full px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs text-crisp focus:outline-none focus:border-crisp"></textarea>
+                <button type="submit" class="w-full py-3 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.16em]">Submit Review</button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              ${product.reviews.map(rev => `
+                <div class="p-6 rounded-2xl bg-charcoal border border-borderline space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="text-sm font-semibold text-crisp">${rev.author}</span>
+                      <span class="text-xs text-silver ml-2">• ${rev.city}</span>
+                      <span class="ml-2 px-2 py-0.5 rounded bg-obsidian text-[10px] font-mono text-emerald-400">VERIFIED BUYER</span>
+                    </div>
+                    <span class="text-xs font-mono text-silver">${rev.date}</span>
+                  </div>
+                  <div class="text-xs text-crisp">${'★'.repeat(rev.rating)}</div>
+                  <p class="text-sm text-silver leading-relaxed">${rev.comment}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- RELATED PRODUCTS -->
+          <div class="mt-20 pt-16 border-t border-borderline">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl mb-8">Complete The Silhouette</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${related.map(renderProductCard).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== VIEW 4: FULL SHOPPING CART PAGE ====================
+    function applyPromoCode(e) {
+      e.preventDefault();
+      const input = document.getElementById('promo-input').value.trim().toUpperCase();
+      if (input === 'VELTRIX10') {
+        state.promoCode = 'VELTRIX10';
+        state.promoDiscount = 0.10;
+        showToast('Promo code VELTRIX10 applied (10% OFF)');
+      } else {
+        showToast('Invalid promo code. Try VELTRIX10');
+      }
+      render();
+    }
+
+    function renderCartView() {
+      const { subtotal, shipping, discount, total } = getCartTotals();
+
+      if (state.cart.length === 0) {
+        return `
+          <section class="max-w-3xl mx-auto px-4 py-24 text-center space-y-6 animate-fade-in">
+            <div class="w-20 h-20 rounded-3xl bg-charcoal border border-borderline flex items-center justify-center mx-auto text-silver">
+              <i data-lucide="shopping-bag" class="w-9 h-9"></i>
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl">Your Shopping Bag is Empty</h1>
+            <p class="text-sm text-silver max-w-md mx-auto">Discover limited-run heavyweight hoodies, oversized tees, and architectural outerwear crafted for modern streetwear purists.</p>
+            <button onclick="navigate('shop')" class="px-8 py-4 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.18em]">
+              Explore The Shop
+            </button>
+          </section>
+        `;
+      }
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 animate-fade-in">
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl mb-8">Shopping Bag</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- Cart Items -->
+            <div class="lg:col-span-8 space-y-4">
+              ${state.cart.map((item, idx) => {
+                const prod = PRODUCTS.find(p => p.id === item.productId);
+                if (!prod) return '';
+                return `
+                  <div class="p-4 sm:p-6 rounded-2xl bg-charcoal border border-borderline flex flex-col sm:flex-row gap-5">
+                    <img src="${prod.images[0]}" onclick="navigate('product', { productId: '${prod.id}' })" class="w-24 h-32 object-cover rounded-xl cursor-pointer shrink-0" />
+                    <div class="flex-1 flex flex-col justify-between">
+                      <div class="flex items-start justify-between gap-4">
+                        <div>
+                          <span class="text-[11px] font-mono text-silver">${prod.sku}</span>
+                          <h3 onclick="navigate('product', { productId: '${prod.id}' })" class="font-display font-bold text-lg text-crisp hover:underline cursor-pointer">${prod.name}</h3>
+                          <p class="text-xs font-mono text-silver mt-1">Color: ${item.color} &nbsp;|&nbsp; Size: ${item.size}</p>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="text-silver hover:text-crisp p-1.5 rounded-lg hover:bg-surface">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                      <div class="flex items-center justify-between pt-4 mt-4 border-t border-borderline">
+                        <div class="flex items-center border border-borderline rounded-xl bg-obsidian">
+                          <button onclick="updateCartQty(${idx}, -1)" class="px-3.5 py-2 text-sm text-silver hover:text-crisp">−</button>
+                          <span class="px-3 text-xs font-mono font-bold">${item.qty}</span>
+                          <button onclick="updateCartQty(${idx}, 1)" class="px-3.5 py-2 text-sm text-silver hover:text-crisp">+</button>
+                        </div>
+                        <span class="font-mono text-base font-bold text-crisp">${formatINR(prod.price * item.qty)}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-4">
+              <div class="p-6 rounded-2xl bg-charcoal border border-borderline space-y-6 sticky top-28">
+                <h3 class="font-display font-bold text-xl">Order Summary</h3>
+                
+                <form onsubmit="applyPromoCode(event)" class="flex gap-2">
+                  <input id="promo-input" type="text" value="${state.promoCode}" placeholder="Promo code (VELTRIX10)" class="flex-1 px-3.5 py-2.5 bg-obsidian border border-borderline rounded-xl text-xs font-mono uppercase text-crisp focus:outline-none focus:border-crisp" />
+                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-surface border border-borderline text-xs font-semibold uppercase tracking-wider hover:border-crisp">Apply</button>
+                </form>
+
+                <div class="space-y-3 text-sm border-t border-borderline pt-4">
+                  <div class="flex justify-between text-silver">
+                    <span>Subtotal</span>
+                    <span class="font-mono text-crisp">${formatINR(subtotal)}</span>
+                  </div>
+                  ${discount > 0 ? `
+                    <div class="flex justify-between text-emerald-400">
+                      <span>Discount (${state.promoCode})</span>
+                      <span class="font-mono">−${formatINR(discount)}</span>
+                    </div>
+                  ` : ''}
+                  <div class="flex justify-between text-silver">
+                    <span>Express Shipping</span>
+                    <span class="font-mono text-crisp">${shipping === 0 ? 'FREE' : formatINR(shipping)}</span>
+                  </div>
+                  <div class="flex justify-between text-base font-bold pt-3 border-t border-borderline">
+                    <span>Total (INR)</span>
+                    <span class="font-mono text-xl text-crisp">${formatINR(total)}</span>
+                  </div>
+                </div>
+
+                <button onclick="navigate('checkout')" class="w-full py-4 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.18em] hover:bg-zinc-200 transition">
+                  Proceed To Secure Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== VIEW 5: CHECKOUT & ORDER CONFIRMATION ====================
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const { total } = getCartTotals();
+      const orderId = 'VTX-' + Math.floor(100000 + Math.random() * 900000);
+
+      state.lastOrder = {
+        id: orderId,
+        customer: fd.get('fullName'),
+        email: fd.get('email'),
+        city: fd.get('city'),
+        payment: fd.get('paymentMethod'),
+        total,
+        itemsCount: state.cart.reduce((s, i) => s + i.qty, 0)
+      };
+
+      state.cart = [];
+      state.promoCode = '';
+      state.promoDiscount = 0;
+      saveState();
+      navigate('order-success');
+    }
+
+    function renderCheckoutView() {
+      const { subtotal, shipping, discount, total } = getCartTotals();
+      return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 animate-fade-in">
+          <div class="flex items-center justify-between mb-8">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 flex items-center gap-1.5">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i> 256-Bit Encrypted Checkout
+              </span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Complete Your Order</h1>
+            </div>
+            <button onclick="navigate('cart')" class="text-xs font-mono text-silver hover:text-crisp underline">← Back to Bag</button>
+          </div>
+
+          <form onsubmit="handlePlaceOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Shipping & Payment Form -->
+            <div class="lg:col-span-7 space-y-8">
+              <div class="p-6 sm:p-8 rounded-2xl bg-charcoal border border-borderline space-y-5">
+                <h3 class="font-display font-bold text-xl">1. Delivery Destination</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs text-silver mb-1.5">Full Name *</label>
+                    <input name="fullName" required value="${state.user ? state.user.name : ''}" placeholder="Aarav Malhotra" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-silver mb-1.5">Phone Number (+91) *</label>
+                    <input name="phone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs text-silver mb-1.5">Email for Tracking Updates *</label>
+                  <input name="email" type="email" required value="${state.user ? state.user.email : ''}" placeholder="aarav@domain.in" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                </div>
+                <div>
+                  <label class="block text-xs text-silver mb-1.5">Street Address & Apartment *</label>
+                  <input name="address" required placeholder="402, Obsidian Heights, Linking Road, Bandra West" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs text-silver mb-1.5">City *</label>
+                    <input name="city" required placeholder="Mumbai" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-silver mb-1.5">State *</label>
+                    <input name="state" required placeholder="Maharashtra" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-silver mb-1.5">PIN Code *</label>
+                    <input name="pincode" required placeholder="400050" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Method -->
+              <div class="p-6 sm:p-8 rounded-2xl bg-charcoal border border-borderline space-y-5">
+                <h3 class="font-display font-bold text-xl">2. Payment Method</h3>
+                <div class="space-y-3">
+                  ${[
+                    { id: 'UPI / QR Instant', desc: 'Google Pay, PhonePe, Paytm, BHIM UPI' },
+                    { id: 'Credit / Debit Card', desc: 'Visa, Mastercard, RuPay, Amex' },
+                    { id: 'Net Banking', desc: 'HDFC, ICICI, SBI, Axis & 40+ Banks' },
+                    { id: 'Cash on Delivery (COD)', desc: 'Pay in cash or UPI upon doorstep arrival' }
+                  ].map((pm, i) => `
+                    <label class="flex items-center justify-between p-4 rounded-xl bg-obsidian border border-borderline hover:border-zinc-600 cursor-pointer">
+                      <div class="flex items-center gap-3">
+                        <input type="radio" name="paymentMethod" value="${pm.id}" ${i === 0 ? 'checked' : ''} class="accent-white w-4 h-4" />
+                        <div>
+                          <p class="text-sm font-semibold text-crisp">${pm.id}</p>
+                          <p class="text-xs text-silver">${pm.desc}</p>
+                        </div>
+                      </div>
+                      <i data-lucide="shield-check" class="w-4 h-4 text-silver"></i>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Summary -->
+            <div class="lg:col-span-5">
+              <div class="p-6 sm:p-8 rounded-2xl bg-charcoal border border-borderline space-y-6 sticky top-28">
+                <h3 class="font-display font-bold text-xl">Order Manifest</h3>
+                <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                  ${state.cart.map(item => {
+                    const p = PRODUCTS.find(x => x.id === item.productId);
+                    return `
+                      <div class="flex items-center justify-between gap-3 text-xs">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <img src="${p.images[0]}" class="w-11 h-14 object-cover rounded-lg" />
+                          <div class="truncate">
+                            <p class="font-semibold text-crisp truncate">${p.name}</p>
+                            <p class="text-silver font-mono">${item.size} • ${item.color} × ${item.qty}</p>
+                          </div>
+                        </div>
+                        <span class="font-mono font-semibold text-crisp shrink-0">${formatINR(p.price * item.qty)}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="space-y-2.5 text-sm border-t border-borderline pt-4">
+                  <div class="flex justify-between text-silver"><span>Subtotal</span><span class="font-mono text-crisp">${formatINR(subtotal)}</span></div>
+                  ${discount > 0 ? `<div class="flex justify-between text-emerald-400"><span>Promo Discount</span><span class="font-mono">−${formatINR(discount)}</span></div>` : ''}
+                  <div class="flex justify-between text-silver"><span>Shipping</span><span class="font-mono text-crisp">${shipping === 0 ? 'FREE' : formatINR(shipping)}</span></div>
+                  <div class="flex justify-between text-lg font-bold pt-3 border-t border-borderline">
+                    <span>Amount Payable</span>
+                    <span class="font-mono text-crisp">${formatINR(total)}</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.2em] hover:bg-zinc-200 transition shadow-xl">
+                  Confirm & Place Order • ${formatINR(total)}
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      `;
+    }
+
+    function renderOrderSuccessView() {
+      const ord = state.lastOrder || { id: 'VTX-894120', customer: 'Client', email: 'client@veltrix.in', city: 'Mumbai', payment: 'UPI', total: 7499, itemsCount: 1 };
+      return `
+        <section class="max-w-2xl mx-auto px-4 py-20 text-center space-y-6 animate-slide-up">
+          <div class="w-20 h-20 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+            <i data-lucide="check" class="w-10 h-10"></i>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400">Order Confirmed</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl">Welcome To The Vanguard.</h1>
+          <p class="text-sm text-silver max-w-md mx-auto">
+            Thank you, <strong class="text-crisp">${ord.customer}</strong>. Your VELTRIX order <span class="font-mono text-crisp">${ord.id}</span> is now being prepared at our Mumbai fulfillment studio.
+          </p>
+          <div class="p-6 rounded-2xl bg-charcoal border border-borderline text-left text-xs font-mono space-y-3 max-w-md mx-auto">
+            <div class="flex justify-between"><span class="text-silver">ORDER ID</span><span class="text-crisp font-bold">${ord.id}</span></div>
+            <div class="flex justify-between"><span class="text-silver">DESTINATION</span><span class="text-crisp">${ord.city}</span></div>
+            <div class="flex justify-between"><span class="text-silver">PAYMENT MODE</span><span class="text-crisp">${ord.payment}</span></div>
+            <div class="flex justify-between pt-2 border-t border-borderline"><span class="text-silver">TOTAL PAID</span><span class="text-crisp font-bold">${formatINR(ord.total)}</span></div>
+          </div>
+          <div class="pt-4">
+            <button onclick="navigate('shop')" class="px-8 py-4 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.18em]">
+              Continue Exploring
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== ADDITIONAL BRAND & POLICY PAGES ====================
+    function renderAboutView() {
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 space-y-16 animate-fade-in">
+          <div class="space-y-5 max-w-3xl">
+            <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Brand Manifesto</span>
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl leading-tight">ARCHITECTURAL LUXURY STREETWEAR.</h1>
+            <p class="text-base sm:text-lg text-silver leading-relaxed">
+              Founded in 2024, VELTRIX bridges brutalist minimalism with ultra-heavyweight textile engineering. Rejecting disposable fast-fashion cycles, we release numbered, small-batch capsules built to age with character.
+            </p>
+          </div>
+
+          <div class="rounded-3xl overflow-hidden border border-borderline h-80 sm:h-[440px]">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85" alt="VELTRIX Flagship Studio" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-charcoal border border-borderline space-y-3">
+              <span class="text-xs font-mono text-silver">01 // TEXTILES</span>
+              <h3 class="font-display font-bold text-xl">Custom-Milled 520 GSM</h3>
+              <p class="text-sm text-silver leading-relaxed">We partner with premier heritage mills in Tiruppur and Japan to develop dense, structured organic cottons that hold sculptural volume.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-charcoal border border-borderline space-y-3">
+              <span class="text-xs font-mono text-silver">02 // PROPORTION</span>
+              <h3 class="font-display font-bold text-xl">Drop-Shoulder Geometry</h3>
+              <p class="text-sm text-silver leading-relaxed">Every pattern is draped and graded over months to deliver an intentional boxy silhouette without excess bulk.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-charcoal border border-borderline space-y-3">
+              <span class="text-xs font-mono text-silver">03 // RESPONSIBILITY</span>
+              <h3 class="font-display font-bold text-xl">Zero-Waste Packaging</h3>
+              <p class="text-sm text-silver leading-relaxed">Delivered in reusable matte-black garment dust bags and 100% recycled rigid archive boxes.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContactView() {
+      return `
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 animate-fade-in">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-5 space-y-6">
+              <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Client Concierge</span>
+              <h1 class="font-display font-extrabold text-4xl">Get In Touch.</h1>
+              <p class="text-sm text-silver leading-relaxed">Have a question regarding sizing, bespoke styling, or an existing dispatch? Our client advisors respond within 4 business hours.</p>
+              
+              <div class="space-y-4 pt-4 border-t border-borderline text-sm">
+                <div>
+                  <p class="text-xs font-mono uppercase text-silver">Mumbai Flagship Atelier</p>
+                  <p class="text-crisp mt-1">Plot 18, Kala Ghoda Arts District, Fort, Mumbai 400001</p>
+                </div>
+                <div>
+                  <p class="text-xs font-mono uppercase text-silver">Direct Inquiries</p>
+                  <p class="text-crisp mt-1">concierge@veltrix.in &nbsp;•&nbsp; +91 98765 43210</p>
+                </div>
+                <div>
+                  <p class="text-xs font-mono uppercase text-silver">Studio Hours</p>
+                  <p class="text-crisp mt-1">Monday – Saturday, 11:00 AM – 8:00 PM IST</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form onsubmit="event.preventDefault(); this.reset(); showToast('Message transmitted to VELTRIX Concierge.');" class="p-6 sm:p-8 rounded-2xl bg-charcoal border border-borderline space-y-4">
+                <h3 class="font-display font-bold text-xl mb-2">Send a Direct Dispatch</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input required placeholder="Full Name" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                  <input required type="email" placeholder="Email Address" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                </div>
+                <input placeholder="Order Number (Optional)" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp" />
+                <textarea required rows="4" placeholder="How can our studio assist you?" class="w-full px-4 py-3 bg-obsidian border border-borderline rounded-xl text-sm text-crisp focus:outline-none focus:border-crisp"></textarea>
+                <button type="submit" class="w-full py-4 rounded-xl bg-crisp text-obsidian font-bold text-xs uppercase tracking-[0.18em] hover:bg-zinc-200 transition">
+                  Transmit Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFaqView() {
+      const faqs = [
+        { q: 'How do VELTRIX garments fit?', a: 'All VELTRIX tops and hoodies feature an architectural drop-shoulder boxy cut. Choose your regular size for our signature oversized drape, or size down once for a standard silhouette.' },
+        { q: 'How should I care for 520 GSM heavyweight cotton?', a: 'Machine wash cold inside-out on a gentle cycle with mild liquid detergent. Lay flat to dry in shade to preserve collar structure and matte enzyme finish. Do not tumble dry.' },
+        { q: 'How long does delivery take across India?', a: 'Orders are dispatched within 24–48 hours from Mumbai. Metro cities (Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Chennai) receive delivery in 2–4 business days.' },
+        { q: 'What payment methods do you accept?', a: 'We support all UPI apps (GPay, PhonePe, Paytm), Credit/Debit cards, Net Banking, and Cash on Delivery (COD) across 26,000+ Indian PIN codes.' }
+      ];
+      return `
+        <section class="max-w-3xl mx-auto px-4 sm:px-6 pt-14 space-y-8 animate-fade-in">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Knowledge Base</span>
+            <h1 class="font-display font-extrabold text-4xl mt-1">Frequently Asked Questions</h1>
+          </div>
+          <div class="space-y-4">
+            ${faqs.map(f => `
+              <details class="group p-6 rounded-2xl bg-charcoal border border-borderline">
+                <summary class="font-display font-bold text-base sm:text-lg cursor-pointer list-none flex items-center justify-between">
+                  <span>${f.q}</span>
+                  <span class="text-silver group-open:rotate-45 transition text-xl">+</span>
+                </summary>
+                <p class="text-sm text-silver leading-relaxed mt-3 pt-3 border-t border-borderline">${f.a}</p>
+              </details>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderShippingView() {
+      return `
+        <section class="max-w-3xl mx-auto px-4 sm:px-6 pt-14 space-y-6 animate-fade-in">
+          <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Logistics & Exchanges</span>
+          <h1 class="font-display font-extrabold text-4xl">Shipping & Returns</h1>
+          <div class="p-6 sm:p-8 rounded-2xl bg-charcoal border border-borderline space-y-5 text-sm text-silver leading-relaxed">
+            <h3 class="font-display font-bold text-lg text-crisp">Domestic Express Shipping</h3>
+            <p>Complimentary air-express shipping is included on all orders above ₹4,999. For orders below ₹4,999, a flat ₹199 shipping fee applies. Live tracking links are sent via SMS and email upon dispatch.</p>
+            <h3 class="font-display font-bold text-lg text-crisp pt-2">14-Day Hassle-Free Size Exchange & Returns</h3>
+            <p>If your piece does not fit as intended, you may request a complimentary size exchange or store credit/refund within 14 days of delivery. Garments must be unworn, unwashed, with original tamper-evident security tags intact.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrivacyView() {
+      return `
+        <section class="max-w-3xl mx-auto px-4 sm:px-6 pt-14 space-y-6 animate-fade-in">
+          <span class="text-xs font-mono uppercase tracking-[0.22em] text-silver">Legal Compliance</span>
+          <h1 class="font-display font-extrabold text-4xl">Privacy Policy</h1>
+          <div class="p-6 sm:p-8 rounded-2xl bg-charcoal border border-borderline space-y-4 text-sm text-silver leading-relaxed">
+            <p>VELTRIX Apparel Pvt. Ltd. respects your digital privacy. Personal details collected during checkout or account registration—including your name, shipping address, phone number, and email—are used strictly to fulfill orders and provide client support.</p>
+            <p>All payment transactions are processed via PCI-DSS Level 1 compliant gateways. VELTRIX never stores raw credit card numbers or UPI credentials on our servers.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== MAIN RENDER CONTROLLER ====================
+    function render() {
+      const root = document.getElementById('app-root');
+      switch (state.view) {
+        case 'home': root.innerHTML = renderHomeView(); break;
+        case 'shop': root.innerHTML = renderShopView(); break;
+        case 'product': root.innerHTML = renderProductDetailView(); break;
+        case 'cart': root.innerHTML = renderCartView(); break;
+        case 'checkout': root.innerHTML = renderCheckoutView(); break;
+        case 'order-success': root.innerHTML = renderOrderSuccessView(); break;
+        case 'about': root.innerHTML = renderAboutView(); break;
+        case 'contact': root.innerHTML = renderContactView(); break;
+        case 'faq': root.innerHTML = renderFaqView(); break;
+        case 'shipping': root.innerHTML = renderShippingView(); break;
+        case 'privacy': root.innerHTML = renderPrivacyView(); break;
+        default: root.innerHTML = renderHomeView();
+      }
+      lucide.createIcons();
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderBadges();
+      render();
+    });
+  </script>
+</body>
+</html>
